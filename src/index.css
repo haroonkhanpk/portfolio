@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #001B17;
+  --color-surface-container: #00241E;
+  --color-surface-container-high: #063029;
+  --color-on-surface: #F5F5F0;
+  --color-on-surface-variant: #A6AAA6;
+  --color-primary: #FF941A;
+  --color-on-primary: #001B17;
+  --color-secondary: #F59A24;
+  --color-on-secondary: #001B17;
+  --color-outline: #244039;
+  --color-outline-variant: #162C27;
+  --color-error: #FF5449;
+  --color-on-error: #001B17;
+
+  --font-display: "Anton", sans-serif;
+  --font-headline: "Anton", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-md: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 32px;
+
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-media-zoom: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #001B17;
+  color: #F5F5F0;
+}
+
+@keyframes hero-scroll-lr {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-hero-scroll-lr {
+  animation: hero-scroll-lr 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

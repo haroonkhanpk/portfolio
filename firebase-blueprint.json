@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A graphic design, branding, campaign, or motion graphics portfolio project with media URL and SEO metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "index": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "tags": { "type": "array" },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "client": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "year": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "4:5", "3:4", "1:1", "4:3", "16:9"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "mediaAlt": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "galleryImages": { "type": "array" },
+        "deliverables": { "type": "array" },
+        "challenge": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "solution": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "outcome": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft", "archived"] },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "index", "title", "category", "summary", "client", "year", "mediaType", "mediaUrl", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic portfolio project category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "description": { "type": "string" },
+        "sortOrder": { "type": "number" }
+      }
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Studio creative service offering.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "shortDescription": { "type": "string" },
+        "fullDescription": { "type": "string" },
+        "deliverables": { "type": "array" },
+        "engagement": { "type": "string" },
+        "ctaLabel": { "type": "string" },
+        "sortOrder": { "type": "number" },
+        "status": { "type": "string", "enum": ["published", "draft"] }
+      }
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Hosted image or video asset reference in Media Library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "filename": { "type": "string" },
+        "url": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["image", "video"] }
+      }
+    },
+    "PortfolioMeta": {
+      "title": "PortfolioMeta",
+      "description": "Structured portfolio section data stored in Firestore (about, education, skills, process, experience, settings).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["about", "education", "skills", "process", "experience", "settings"] },
+        "items": { "type": "array" },
+        "profile": { "type": "object" },
+        "settings": { "type": "object" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A freelance or project inquiry submitted through the portfolio contact page or modal.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "company": { "type": "string", "maxLength": 120 },
+        "budget": { "type": "string", "maxLength": 64 },
+        "discipline": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "timeline": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "in_progress", "replied", "reviewed", "archived"] },
+        "read": { "type": "boolean" },
+        "adminNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "discipline", "timeline", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": { "schema": { "$ref": "#/entities/Project" } },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" } },
+    "/services/{serviceId}": { "schema": { "$ref": "#/entities/Service" } },
+    "/media_library/{mediaId}": { "schema": { "$ref": "#/entities/MediaAsset" } },
+    "/portfolio_meta/{metaId}": { "schema": { "$ref": "#/entities/PortfolioMeta" } },
+    "/inquiries/{inquiryId}": { "schema": { "$ref": "#/entities/Inquiry" } }
+  }
+}

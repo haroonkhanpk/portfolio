@@ -1,0 +1,815 @@
+Creative Designer Portfolio Website
+Design.md --- Visual Direction & Website Specification
+1. Project Overview
+Create a premium, visually striking personal portfolio website for a
+graphic designer and motion graphics artist.
+
+The design combines:
+- Layout inspiration: the first reference image --- a dark
+  editorial portfolio with oversized background typography, a centered
+  portrait, compact project cards, structured information sections,
+  and a strong contact footer.
+- Color inspiration: the second reference image --- a deep
+  forest-green background, vibrant orange typography, and clean
+  off-white text.
+The result should feel bold, cinematic, modern, minimal, and
+professionally art-directed. It must not look like a generic portfolio
+template.
+2. Visual Direction
+Core keywords: Editorial, cinematic, bold typography, dark, modern,
+creative, premium, minimal.
+Design principles
+- Use a clear grid and consistent alignment.
+- Create visual impact through typography, portrait photography, and
+  contrast.
+- Use generous negative space without making the page feel empty.
+- Prefer thin dividers and subtle borders over heavy cards.
+- Keep copy concise and easy to scan.
+- Use orange selectively for emphasis and interaction.
+- Avoid excessive gradients, glassmorphism, rounded cards, decorative
+  clutter, and unnecessary animation.
+3. Color System
+The values below are practical design approximations based on the
+supplied color reference.
+
+  Role                Color               Hex
+  Main background     Deep Forest Green   #001B17
+Alternate surface   Dark Green          #00241E
+Primary accent      Vibrant Orange      #FF941A
+Secondary accent    Warm Orange         #F59A24
+Primary text        Off White           #F5F5F0
+Secondary text      Muted Gray          #A6AAA6
+Borders             Deep Muted Green    #244039
+Color usage
+- Use #001B17 as the dominant page background.
+- Use #00241E for alternating section surfaces and subtle panels.
+- Use #FF941A for key numbers, selected words, labels, icons, and
+  calls to action.
+- Use #F5F5F0 for main headings and readable body copy.
+- Use #A6AAA6 for supporting descriptions and metadata.
+- Use #244039 for thin separators and understated outlines.
+Maintain strong contrast. Do not use orange for long paragraphs.
+4. Typography
+Use condensed display typography for oversized headings and a clean
+sans-serif for body copy.
+Suggested typefaces
+Display: Anton, Bebas Neue, or Oswald
+Body: Inter, Manrope, or DM Sans
+Typography rules
+- Use large uppercase display text for the hero and section headings.
+- Keep display line-height tight and letter spacing controlled.
+- Use small uppercase labels for metadata and section identifiers.
+- Use medium or semibold weights for project titles.
+- Keep body copy short, readable, and comfortably spaced.
+- Avoid using too many font families; two families are sufficient.
+5. Page Structure
+Build the page in this order:
+1. Header and hero
+2. Selected projects
+3. Education and skills
+4. Work process and creative philosophy
+5. Contact section and footer
+6. Header & Hero Section
+Layout
+Create a dramatic hero section inspired by the first reference image.
+- Place a compact header at the top.
+- Put the designer role or personal brand in the upper-left.
+- Put an availability indicator in the upper-right.
+- Use oversized PORTFOLIO typography behind the portrait.
+- Place a large professional portrait near the center, overlapping the
+  background typography.
+- Position the introduction and name on the left.
+- Place a short creative statement and key statistics on the right.
+- Keep the composition balanced and ensure the portrait remains the
+  main focal point.
+Suggested content
+Top-left label
+GRAPHIC DESIGNER
+DIGITAL CREATIVE
+Top-right status
+AVAILABLE FOR FREELANCE
+Greeting
+Hello, I'm
+Name
+[YOUR NAME]
+Professional title
+GRAPHIC DESIGNER &
+MOTION GRAPHIC ARTIST
+Short introduction
+I create impactful visual identities, engaging digital experiences, and compelling motion graphics through creative thinking and thoughtful design.
+Right-side statement
+Turning ideas into powerful visual experiences.
+Statistics
+03+  YEARS EXPERIENCE
+40+  PROJECTS COMPLETED
+20+  HAPPY CLIENTS
+Replace all sample details with accurate personal information. Do not
+invent years of experience, client counts, or project totals.
+Portrait direction
+Use a high-quality portrait of the designer:
+- Dark or deep-green studio background.
+- Professional, confident pose.
+- Soft directional lighting with natural shadows.
+- Outfit that contrasts clearly with the background.
+- Clean cutout or carefully blended edges if the portrait overlaps the
+  large type.
+Do not generate a fictional portrait and present it as the actual
+designer. Use a supplied portrait or a clearly marked placeholder until
+one is available.
+7. Selected Projects
+Section heading
+SELECTED PROJECTS
+Add a small link aligned to the right:
+VIEW ALL PROJECTS →
+Project grid
+Show three project previews in a consistent horizontal grid on desktop.
+Each item should include:
+- A wide rectangular project image.
+- A subtle border.
+- A two-digit orange project number.
+- A project title.
+- A short category label.
+- A minimal arrow or link affordance.
+Example project content
+01 --- BRAND IDENTITY
+Visual identity and branding project.
+
+02 --- SOCIAL MEDIA DESIGN
+Creative social media campaign and advertising visuals.
+
+03 --- MOTION GRAPHICS
+Creative animation and motion design project.
+
+Use real project thumbnails when available. The examples are
+placeholders and should be replaced with actual work. Make the project
+images visually dominant and avoid unnecessary card decoration.
+8. Education & Skills
+Create a structured information area with a clean grid.
+Education
+Show education, qualifications, and relevant certifications.
+
+Suggested placeholder structure:
+EDUCATION
+
+[DEGREE OR QUALIFICATION]
+[INSTITUTION]                         [YEAR]
+
+[COURSE OR CERTIFICATION]
+[PROVIDER]                            [YEAR]
+Only include qualifications that are accurate.
+Skills
+Display skills as compact outlined tags.
+
+Suggested skills:
+- Graphic Design
+- Adobe Photoshop
+- Adobe Illustrator
+- Adobe After Effects
+- Adobe Premiere Pro
+- Figma
+- Motion Graphics
+- Branding
+- Social Media Design
+- 3D Modeling
+Only list tools and skills that reflect the designer's actual ability.
+Skill tags should be understated, with a thin border and clear text.
+Creative philosophy
+Use a visually distinctive dark-green panel with orange quotation marks
+and off-white text.
+
+Suggested quote:
+Good design is not just how it looks, but how effectively it
+communicates.
+
+9. Work Process
+Create a vertical timeline with five numbered stages.
+
+Use orange numbers, minimal outlined icons, and a thin connecting line.
+  Step                    Title                   Description
+  01                      DISCOVER                Understand project
+goals, audience, and
+requirements.
+
+  02                      RESEARCH                Explore references,
+ideas, and creative
+directions.
+
+  03                      DESIGN                  Develop engaging visual
+concepts and layouts.
+
+  04                      DEVELOP                 Refine designs,
+animations, and visual
+elements.
+05                      DELIVER                 Finalize and deliver
+polished creative work.
+Keep each description short. The timeline should feel integrated into
+the editorial grid rather than like a generic process component.
+10. Contact Section & Footer
+Create a strong closing section with a large heading on the left and
+contact details nearby.
+Main heading
+LET'S WORK
+TOGETHER
+Description
+I'm open to exciting projects, collaborations, and creative opportunities. Let's create something meaningful together.
+Contact details
+EMAIL: [YOUR EMAIL]
+WEBSITE: [YOUR WEBSITE]
+PHONE: [YOUR PHONE]
+LOCATION: [YOUR LOCATION]
+Call to action
+AVAILABLE FOR FREELANCE →
+Use a prominent orange accent for the call to action.
+
+On the right side, include a tasteful laptop or desktop mockup
+displaying selected design work. Keep it secondary to the contact
+information and ensure it does not overpower the section.
+
+Use real contact details and working links. Do not fabricate an email
+address, phone number, or website.
+11. Interaction & Motion
+Use subtle interactions that support the design:
+- Smooth scrolling between page sections.
+- Restrained fade-in or reveal animations as sections enter view.
+- Slight image zoom on project hover.
+- Orange hover states for text links.
+- Small arrow movement on interactive links.
+- Subtle transitions for buttons and navigation.
+Motion should be smooth, quick, and purposeful. Respect reduced-motion
+preferences and do not make essential content dependent on animation.
+12. Responsive Behavior
+Desktop
+- Preserve the editorial grid and dramatic hero composition.
+- Keep the portrait large and visually central.
+- Display the three project previews in one row.
+- Use multi-column layouts for education, skills, and process content.
+Tablet
+- Reduce oversized type while retaining its impact.
+- Adjust the hero columns and portrait overlap.
+- Reduce project grid spacing.
+- Reflow information columns where necessary.
+Mobile
+- Stack the hero content vertically.
+- Keep the portrait prominent and prevent text from obscuring the
+  face.
+- Scale down the background PORTFOLIO word so it does not cause
+  horizontal overflow.
+- Stack project previews vertically.
+- Reflow education, skills, and process into readable sections.
+- Keep body text comfortably readable.
+- Make contact links and calls to action easy to tap.
+- Ensure no horizontal scrolling occurs.
+13. Accessibility & Quality
+- Maintain readable color contrast.
+- Use semantic heading order and meaningful section landmarks.
+- Provide descriptive alt text for meaningful images.
+- Ensure links and buttons have clear labels.
+- Make keyboard focus states visible.
+- Do not communicate information through color alone.
+- Optimize images and avoid unnecessarily large assets.
+- Test layouts at common desktop, tablet, and mobile widths.
+14. Content & Asset Checklist
+Before publishing, replace the following placeholders:
+- [YOUR NAME]
+- Actual professional title
+- Accurate experience and project statistics
+- Actual designer portrait
+- Three or more real project thumbnails
+- Project titles and descriptions
+- Education and certifications
+- Verified skills
+- Email, website, phone, and location
+- Laptop mockup artwork, if used
+15. Final Acceptance Criteria
+The finished website should:
+- Clearly follow the first reference's editorial portfolio
+  composition.
+- Use the second reference's forest-green and orange color direction.
+- Have a dramatic hero with oversized typography and a central
+  portrait.
+- Present selected work with strong, image-led project previews.
+- Organize education, skills, and process information cleanly.
+- Finish with a clear and functional contact section.
+- Work smoothly across desktop, tablet, and mobile.
+- Feel like a custom-designed creative portfolio, not a stock
+  template.
+Primary direction: Use the first reference for layout, hierarchy,
+and composition. Use the second reference for color identity. Keep the
+result bold, restrained, readable, and distinctly personal.
+16. Full Website Pages & Navigation
+Build this as a multi-page portfolio website, not just a single landing
+page. Keep the same forest-green, orange, and off-white design system
+across every public page.
+16.1 Main Navigation
+Recommended desktop navigation:
+- Home
+- About
+- Projects
+- Services
+- Contact
+Include a clear Let's Talk or Start a Project call-to-action.
+
+On mobile, use a compact menu with the same links. Keep the navigation
+consistent across all public pages.
+16.2 Home Page --- /
+Purpose: Introduce the designer quickly and direct visitors to the most
+important content.
+
+Recommended sections:
+1. Hero with portrait, name, role, and availability.
+2. Short introduction/about preview.
+3. Selected projects preview (3--6 projects).
+4. Services preview.
+5. Skills or creative capabilities preview.
+6. Short work-process preview.
+7. Client testimonials (only if genuine testimonials are available).
+8. Contact call-to-action.
+Primary actions: - View Projects - About Me - Start a Project
+16.3 About Page --- /about
+Purpose: Tell the designer's story, explain their approach, and
+establish credibility.
+
+Recommended sections:
+1. About hero: Large heading such as A LITTLE ABOUT ME, portrait,
+   and a concise introduction.
+2. My story: Background, design journey, interests, and the type of
+   problems the designer enjoys solving.
+3. What I do: Graphic design, motion graphics, social media design,
+   branding, and other services actually offered.
+4. Skills & tools: Software and capabilities displayed as grouped
+   lists or compact tags.
+5. Experience: Timeline of relevant roles, freelance work, or
+   milestones.
+6. Education & certifications: Qualifications with
+   institution/provider and year.
+7. Creative philosophy: A short personal statement or quote.
+8. CTA: Link to Projects or Contact.
+Do not invent employment history, education, awards, or years of
+experience. Hide sections that have no real content.
+16.4 Projects Page --- /projects
+Purpose: Make the portfolio work easy to browse and evaluate.
+
+Recommended layout:
+- Page heading: SELECTED WORK or ALL PROJECTS.
+- Short introductory sentence.
+- Category filters, for example:
+  - All
+  - Branding
+  - Social Media
+  - Graphic Design
+  - Motion Graphics
+  - UI/UX
+  - 3D
+- Responsive project grid with image-led thumbnails.
+- Optional featured project area.
+- Pagination or a Load More control if the project list becomes large.
+Each project card should show: - Cover image. - Project title. -
+Category. - Year (optional). - Short one-line summary. - Link to project
+details.
+
+Filters must work, and empty categories should not appear.
+16.5 Project Detail Page --- /projects/[slug]
+Create a reusable project-detail page template. Every project should
+have its own URL.
+
+Recommended sections:
+1. Project title and category.
+2. Hero cover image or video.
+3. Project overview.
+4. Client or brand (only if permission allows disclosure).
+5. Project year and services provided.
+6. Challenge or brief.
+7. Creative strategy and concept.
+8. Design process.
+9. Final deliverables.
+10. Image gallery, mockups, or embedded video.
+11. Results or outcomes (only when verified).
+12. Previous Project / Next Project navigation.
+13. Back to All Projects CTA.
+Support multiple images and optional video. Provide useful alt text for
+images and captions where needed.
+16.6 Services Page --- /services
+Purpose: Explain what clients can hire the designer to do.
+
+Possible service categories (keep only services genuinely offered):
+- Brand Identity & Graphic Design
+- Social Media Design
+- Motion Graphics & Animation
+- Marketing & Advertising Creatives
+- UI/UX and Web Design
+- 3D Design and Visualisation
+Each service section should include: - Service name. - Short
+description. - Typical deliverables. - Optional process or engagement
+details. - CTA: Discuss a Project.
+
+Do not display invented prices, guarantees, or performance claims. If
+pricing is not fixed, use Request a Quote.
+16.7 Contact Page --- /contact
+Purpose: Make it easy for a potential client to start a conversation.
+
+Recommended content:
+- Heading: HAVE A PROJECT IN MIND?
+- Short invitation to get in touch.
+- Email address and social/profile links.
+- Location or timezone, if the designer chooses to publish it.
+- Contact form with:
+  - Name
+  - Email
+  - Company or brand (optional)
+  - Service needed
+  - Estimated budget (optional)
+  - Project details/message
+  - Submit button
+Form states: - Idle - Validation error - Submitting - Success
+confirmation - Submission failure
+
+Include clear consent/privacy copy where needed. Protect the form from
+spam. Validate inputs on both client and server. Never expose private
+admin contact details or credentials on the public page.
+16.8 Optional Additional Pages
+Add these only if they provide real value:
+  Page                    Route                   Purpose
+  Testimonials            /testimonials         Display approved client
+feedback
+
+  Resume / CV             /resume               Present experience and
+provide a CV download
+
+  Blog / Insights         /journal              Publish design articles
+and process notes
+
+  FAQ                     /faq                  Answer common project
+and service questions
+
+  Privacy Policy          /privacy              Explain collection and
+use of visitor data
+404                     Not found               Help visitors return to
+Home or Projects
+16.9 Footer
+Use a consistent footer on all public pages:
+- Designer name or wordmark.
+- Short role statement.
+- Main page links.
+- Email and selected social links.
+- Availability status (only if current).
+- Copyright year.
+- Privacy Policy link, if applicable.
+17. Admin Control Panel
+Create a separate, secure admin dashboard for managing the portfolio
+website without editing code.
+
+Suggested admin route: /admin
+
+The admin panel should use the same brand colors but a more functional
+interface: dark-green navigation/sidebar, clear content surfaces, orange
+primary actions, readable tables, and restrained status indicators.
+Prioritize usability over decorative effects.
+17.1 Admin Navigation / Screens
+A. Login --- /admin/login
+Screen elements: - Email or username field. - Password field. -
+Show/hide password control. - Sign in button. - Forgot password flow. -
+Loading, error, and success states.
+
+Security requirements: - Use secure authentication. - Store passwords as
+salted hashes through a trusted authentication provider. - Rate-limit
+login attempts. - Use secure, HTTP-only session cookies where
+applicable. - Do not hardcode admin credentials. - Do not expose secret
+keys or tokens in frontend code.
+B. Dashboard Overview --- /admin
+Show a quick summary of website content and activity:
+- Total published projects.
+- Draft projects.
+- Total services.
+- New contact messages.
+- Unread messages.
+- Recently updated content.
+- Recent admin activity.
+Use simple metric cards, a recent-projects list, and a recent-messages
+panel. Only show analytics that are actually collected; do not fabricate
+visitor or conversion numbers.
+C. Projects Management --- /admin/projects
+A complete project management screen.
+
+Features: - View all projects in a table or grid. - Search projects by
+title. - Filter by category and publication status. - Add a new
+project. - Edit an existing project. - Duplicate a project. - Preview a
+project. - Publish, unpublish, or save as draft. - Delete a project with
+confirmation. - Reorder projects or mark projects as featured.
+
+Project editor fields: - Project title. - URL slug. - Short summary. -
+Full project description. - Category. - Cover image. - Additional
+gallery images. - Video URL or video upload (optional). - Client or
+brand (optional). - Project year. - Services provided. - Challenge /
+brief. - Concept and process. - Deliverables. - Results / outcomes
+(optional). - Featured toggle. - SEO title and meta description. -
+Publication status.
+
+Include image upload previews, upload progress, file validation, and
+clear errors.
+D. Categories Management --- /admin/categories
+Features: - List all project categories. - Add category. - Rename
+category. - Change category slug. - Delete category with a warning if
+projects use it. - Set category display order.
+
+Prevent duplicate category names or slugs.
+E. About Page Editor --- /admin/about
+Allow the admin to update:
+- Profile portrait.
+- Name and professional title.
+- Short introduction.
+- Full biography.
+- Experience entries.
+- Education entries.
+- Certifications.
+- Skills and software.
+- Creative philosophy / quote.
+- Social profile links.
+Allow adding, editing, removing, and reordering repeatable entries.
+F. Services Management --- /admin/services
+Features: - Add, edit, delete, and reorder services. - Set service title
+and slug. - Add short and full descriptions. - Add service icon or
+image. - List deliverables. - Set visibility (published/draft). - Add a
+CTA label and destination.
+
+Do not require pricing fields. If pricing is used, make it optional and
+editable.
+G. Contact Messages --- /admin/messages
+Create an inbox-style message management screen.
+
+Message list: - Sender name. - Email. - Service selected. - Date
+received. - Read/unread status. - Status (New, In Progress, Replied,
+Archived).
+
+Message detail: - Full message. - Sender information. - Received date. -
+Internal notes (admin-only). - Status selector. - Mark as read/unread. -
+Archive or delete with confirmation. - Reply via email link or connected
+email service, if configured.
+
+Add search and filters. Never expose internal notes on the public
+website.
+H. Testimonials Management --- /admin/testimonials
+Optional module, if testimonials are used.
+
+Features: - Add, edit, and delete testimonials. - Client name and
+role/company (with permission). - Testimonial text. - Client photo or
+logo (optional). - Featured toggle. - Draft/published status. - Display
+order.
+
+Only publish feedback with client approval.
+I. Homepage Content --- /admin/homepage
+Allow editing of homepage content without changing the layout:
+- Hero greeting and headline.
+- Professional title.
+- Introductory paragraph.
+- Portrait image.
+- Availability label.
+- Statistics.
+- Selected projects.
+- About preview.
+- Services preview.
+- Contact CTA.
+Allow the admin to select which projects appear in the homepage
+featured-project area.
+J. Global Website Settings --- /admin/settings
+Organize settings into tabs or sections:
+
+General - Website title. - Designer name. - Logo / wordmark. -
+Favicon. - Default language (if multilingual support is implemented).
+
+Contact - Public email. - Public phone (optional). - Public location
+(optional). - Social media URLs.
+
+Appearance - Brand colors. - Display and body font selections (from
+approved available fonts). - Light/dark theme only if a second theme is
+intentionally supported.
+
+SEO - Default SEO title. - Default meta description. - Social
+sharing / Open Graph image. - Search engine indexing setting.
+
+Integrations - Analytics ID or provider settings. - Email delivery
+configuration status. - Other integrations that are actually
+implemented.
+
+Keep secret credentials server-side and never display their full values
+in the browser.
+K. Media Library --- /admin/media
+Features: - Browse uploaded images and videos. - Upload new files. -
+Search by filename. - Filter by media type. - Preview media. - Copy
+media URL. - Show file size and dimensions where available. - Delete
+unused media with confirmation.
+
+Use optimized image formats and generate suitable responsive image
+sizes. Warn before deleting media that is in use by a project or page.
+L. Navigation & Footer Editor --- /admin/navigation
+Features: - Add, edit, remove, and reorder navigation links. - Set link
+label and destination. - Toggle visibility. - Edit footer description
+and links. - Preview navigation changes.
+
+Prevent links to missing or invalid internal pages.
+M. SEO & Page Metadata --- /admin/seo
+Features: - Edit page title and meta description. - Edit
+project-specific SEO metadata. - Set social sharing images. - Manage
+canonical URLs where required. - Generate or update sitemap. - Set
+robots/indexing options carefully.
+
+Show character guidance, but do not promise search ranking results.
+N. Admin Users & Roles --- /admin/users
+Only needed if more than one trusted administrator will use the panel.
+
+Suggested roles: - Owner: Full access, including user and settings
+management. - Editor: Manage projects, pages, services, and media. -
+Message Manager: View and manage contact messages.
+
+Features: - Invite admin users. - Assign roles. - Change or revoke
+access. - View last login where supported.
+
+Apply permissions on the server, not only by hiding frontend buttons.
+O. Activity Log --- /admin/activity
+Show important admin actions:
+- User who performed the action.
+- Action type.
+- Affected content item.
+- Date and time.
+Track actions such as publishing, editing, deleting, and settings
+changes. Restrict access to authorized admins.
+18. Admin UI Layout & Components
+Desktop admin layout
+- Fixed or collapsible left sidebar.
+- Top bar with page title, quick actions, and admin profile menu.
+- Main content area.
+- Breadcrumbs on nested screens.
+- Tables with search, filters, sorting, and pagination where needed.
+- Clear primary and secondary actions.
+Sidebar structure
+OVERVIEW
+  Dashboard
+
+CONTENT
+  Homepage
+  About
+  Projects
+  Categories
+  Services
+  Testimonials
+  Navigation & Footer
+
+INBOX
+  Contact Messages
+
+ASSETS
+  Media Library
+
+SETTINGS
+  SEO
+  Website Settings
+  Admin Users
+  Activity Log
+Show only the navigation items the current admin role is allowed to
+access.
+Reusable UI components
+- Metric cards.
+- Data tables.
+- Search input.
+- Filter dropdowns.
+- Status badges.
+- Confirmation dialogs.
+- Image upload/dropzone.
+- Image preview.
+- Rich-text editor with a limited, consistent formatting toolbar.
+- Toast notifications.
+- Empty states.
+- Loading skeletons.
+- Form validation messages.
+- Pagination.
+- Save Draft / Publish action group.
+Admin responsive behavior
+- Desktop: full sidebar and wide content tables.
+- Tablet: collapsible sidebar and responsive tables.
+- Mobile: drawer navigation, stacked forms, and horizontally
+  scrollable tables only when necessary.
+19. Admin Workflow & Functional Requirements
+The admin panel must be functional, not just a static visual mockup.
+Content workflow
+1. Admin signs in.
+2. Admin opens a content section.
+3. Admin creates or edits content.
+4. Admin saves as draft.
+5. Admin previews the content.
+6. Admin publishes when ready.
+7. The public website displays the published version.
+General requirements
+- All create, read, update, and delete actions must work.
+- Forms must validate required fields.
+- Show clear success and failure feedback.
+- Confirm destructive actions.
+- Preserve entered data when validation fails.
+- Use autosave only if it is reliable and clearly communicated.
+- Support draft and published states.
+- Keep unpublished content hidden from public visitors.
+- Add server-side authorization to every protected operation.
+- Protect uploads by validating file type, size, and access.
+- Use backups or recovery procedures for important content.
+- Make admin actions usable by keyboard.
+Suggested content statuses
+- Draft
+- Published
+- Archived
+For contact messages, use a separate status set: - New - In Progress -
+Replied - Archived
+20. Suggested Data Models
+Use a structured content model so the website and admin panel stay in
+sync.
+  Model                               Main fields
+  Project                             title, slug, summary, description,
+category, cover image, gallery,
+year, services, featured, status,
+SEO fields
+
+  Category                            name, slug, description, sort order
+
+  Service                             title, slug, description,
+deliverables, icon/image, sort
+order, status
+
+  About Profile                       name, title, portrait, short bio,
+full bio, philosophy
+
+  Experience                          role, organization, description,
+start date, end date
+
+  Education                           qualification, institution, year,
+description
+
+  Skill                               name, group, sort order
+
+  Testimonial                         client name, role, company, quote,
+image, status, featured
+
+  Contact Message                     name, email, service, budget
+(optional), message, status,
+received date
+
+  Site Settings                       site title, logo, contact details,
+social links, theme tokens, SEO
+defaults
+
+  Admin User                          authentication ID, role, account
+status
+Activity Log                        admin ID, action, entity type,
+entity ID, timestamp
+Store uploaded media separately and reference it from content records.
+Do not store passwords in the application content database as plain
+text.
+21. Recommended Build Scope
+To keep the first release manageable, build the following first.
+Phase 1 --- Essential public website
+- Home
+- About
+- Projects listing
+- Project detail template
+- Contact
+- Responsive navigation and footer
+Phase 2 --- Essential admin panel
+- Secure login
+- Dashboard overview
+- Projects management
+- Categories management
+- About editor
+- Contact messages inbox
+- Media library
+- Website settings
+Phase 3 --- Enhancements
+- Services management
+- Testimonials
+- Homepage editor
+- SEO management
+- Navigation/footer editor
+- Admin roles and activity log
+- Blog, FAQ, resume, or other optional pages
+This phased approach avoids spending time on optional admin features
+before the core portfolio and content-management workflow work properly.
+22. Additional Build Instruction for an AI Website Builder
+Build the public portfolio and admin dashboard as two connected parts of
+one website.
+
+Public website: - Use the forest-green and orange editorial design
+system. - Create separate, navigable pages for Home, About, Projects,
+Project Details, Services, and Contact. - Ensure all project cards open
+their own project detail pages. - Ensure the contact form submits and
+stores messages. - Use real content or clearly labeled placeholders
+until actual content is supplied.
+
+Admin dashboard: - Create a protected /admin area with
+authentication. - Build the admin screens and features described in
+Sections 17--20. - Connect the project, category, service, about,
+testimonial, contact, media, and settings content to the public
+website. - Ensure admin changes update the public website after
+publishing. - Implement real data persistence, server-side validation,
+and access control. - Do not create fake analytics, fake messages, fake
+testimonials, or nonfunctional buttons. - If a backend or authentication
+provider is not configured, clearly identify what remains unconnected
+instead of pretending the feature works.
+
+Final goal: A complete, responsive designer portfolio with a
+polished multi-page public experience and a secure, practical admin
+control panel for managing website content.
