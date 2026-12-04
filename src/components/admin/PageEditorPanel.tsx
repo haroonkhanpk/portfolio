@@ -22,6 +22,7 @@ import {
   DesignerProfile,
   MediaAssetItem,
   PageContentConfig,
+  resolveStudioMediaUrl,
   SiteSettings,
 } from '../../data/portfolioData';
 import { db } from '../../lib/firebase';
@@ -167,11 +168,14 @@ export function PageEditorPanel({
           story: profileDraft.story.trim(),
           statement: profileDraft.statement.trim(),
           philosophy: profileDraft.philosophy.trim(),
-          portraitUrl: profileDraft.portraitImage.trim(),
+          portraitUrl: resolveStudioMediaUrl(profileDraft.portraitImage),
           portraitAlt: profileDraft.portraitAlt,
-          laptopMockupUrl: profileDraft.laptopMockupImage.trim(),
+          laptopMockupUrl: resolveStudioMediaUrl(profileDraft.laptopMockupImage),
           laptopMockupAlt: profileDraft.laptopMockupAlt,
-          heroBackgroundGallery: profileDraft.heroBackgroundGallery,
+          heroBackgroundGallery: profileDraft.heroBackgroundGallery.map((frame) => ({
+            src: resolveStudioMediaUrl(frame.src),
+            alt: frame.alt,
+          })),
           stats: profileDraft.stats,
           contact: profileDraft.contact,
         },
@@ -1319,6 +1323,53 @@ export function PageEditorPanel({
                   className="px-3 py-2 bg-surface border border-outline rounded-sm text-sm text-on-surface"
                 />
               </label>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-outline pt-4">
+              <div className="flex items-center gap-3">
+                <img
+                  src={resolveStudioMediaUrl(
+                    settingsDraft.logoUrl || '/assets/aistudio/Logo_Design_276212aa.jpg'
+                  )}
+                  alt="Brand Logo Preview"
+                  className="w-12 h-12 rounded-sm border border-outline object-cover shrink-0"
+                />
+                <label className="flex-1 flex flex-col gap-1">
+                  <span className="text-[11px] text-on-surface-variant uppercase">
+                    Brand Logo Image URL
+                  </span>
+                  <input
+                    type="text"
+                    value={settingsDraft.logoUrl || ''}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, logoUrl: e.target.value })
+                    }
+                    className="px-3 py-2 bg-surface border border-outline rounded-sm text-xs text-on-surface"
+                  />
+                </label>
+              </div>
+              <div className="flex items-center gap-3">
+                <img
+                  src={resolveStudioMediaUrl(
+                    settingsDraft.faviconUrl || '/assets/aistudio/Logo_Design_276212aa.jpg'
+                  )}
+                  alt="Favicon Preview"
+                  className="w-12 h-12 rounded-sm border border-outline object-cover shrink-0"
+                />
+                <label className="flex-1 flex flex-col gap-1">
+                  <span className="text-[11px] text-on-surface-variant uppercase">
+                    Browser Favicon URL
+                  </span>
+                  <input
+                    type="text"
+                    value={settingsDraft.faviconUrl || ''}
+                    onChange={(e) =>
+                      setSettingsDraft({ ...settingsDraft, faviconUrl: e.target.value })
+                    }
+                    className="px-3 py-2 bg-surface border border-outline rounded-sm text-xs text-on-surface"
+                  />
+                </label>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 border-t border-outline pt-4">

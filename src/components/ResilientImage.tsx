@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
+import { resolveStudioMediaUrl } from '../data/portfolioData';
 
 interface ResilientImageProps {
   src: string;
@@ -9,9 +10,14 @@ interface ResilientImageProps {
 }
 
 export function ResilientImage({ src, alt, title, className = '' }: ResilientImageProps) {
+  const resolvedSrc = resolveStudioMediaUrl(src);
   const [hasError, setHasError] = useState(false);
 
-  if (hasError) {
+  useEffect(() => {
+    setHasError(false);
+  }, [resolvedSrc]);
+
+  if (hasError || !resolvedSrc) {
     return (
       <div
         role="img"
@@ -32,7 +38,7 @@ export function ResilientImage({ src, alt, title, className = '' }: ResilientIma
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}

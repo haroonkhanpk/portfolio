@@ -50,7 +50,7 @@ html {
 }
 
 .animate-hero-scroll-lr {
-  animation: hero-scroll-lr 28s ease-in-out infinite alternate;
+  animation: hero-scroll-lr 42s linear infinite;
   will-change: transform;
 }
 

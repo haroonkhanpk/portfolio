@@ -4,6 +4,7 @@ import {
   DESIGNER_PROFILE,
   DesignerProfile,
   PageContentConfig,
+  resolveStudioMediaUrl,
 } from '../data/portfolioData';
 import { navigate } from '../lib/router';
 import { ResilientImage } from './ResilientImage';
@@ -18,31 +19,51 @@ export function HeroSection({
   pageContent = DEFAULT_PAGE_CONTENT,
 }: HeroSectionProps) {
   const greetingText = pageContent.heroGreeting || profile.greeting;
+  const rawSlides =
+    profile.heroBackgroundGallery && profile.heroBackgroundGallery.length > 0
+      ? profile.heroBackgroundGallery
+      : DESIGNER_PROFILE.heroBackgroundGallery;
+
+  const slides = rawSlides.map((frame) => ({
+    src: resolveStudioMediaUrl(frame.src),
+    alt: frame.alt,
+  }));
+
+  const isSingleSlide = slides.length === 1;
+  const loopSlides = isSingleSlide ? slides : [...slides, ...slides];
 
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative w-full border-b border-outline bg-surface overflow-hidden"
+      className="relative w-full min-h-[540px] md:min-h-[620px] border-b border-outline bg-surface overflow-hidden"
     >
-      {/* Auto-Scrolling Left-Right Designer Studio Filmstrip */}
+      {/* Seamless Auto-Scrolling Designer Studio Filmstrip */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-        <div className="flex h-full w-max animate-hero-scroll-lr">
-          {profile.heroBackgroundGallery.map((frame, idx) => (
+        <div
+          className={
+            isSingleSlide
+              ? 'flex h-full w-full'
+              : 'flex h-full w-max animate-hero-scroll-lr'
+          }
+        >
+          {loopSlides.map((frame, idx) => (
             <div
               key={`${frame.src}-${idx}`}
-              className={`h-full w-[80vw] sm:w-[60vw] md:w-[50vw] shrink-0 overflow-hidden ${
-                idx > 0 ? 'border-l border-outline/60' : ''
+              className={`h-full shrink-0 overflow-hidden ${
+                isSingleSlide
+                  ? 'w-full'
+                  : 'w-[85vw] sm:w-[60vw] md:w-[50vw] lg:w-[44vw] border-l border-outline/60'
               }`}
             >
               <ResilientImage
                 src={frame.src}
                 alt={frame.alt}
-                className="w-full h-full object-cover object-center opacity-75"
+                className="w-full h-full object-cover object-center opacity-80"
               />
             </div>
           ))}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-surface/50 via-surface/20 to-surface/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-surface/45 via-surface/15 to-surface/65" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-10 pb-16 md:pt-14 md:pb-24 relative z-10 flex flex-col gap-10 md:gap-14">

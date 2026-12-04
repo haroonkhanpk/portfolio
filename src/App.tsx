@@ -18,6 +18,7 @@ import {
   PROJECTS,
   ProjectCategory,
   ProjectItem,
+  resolveStudioMediaUrl,
   SERVICES_LIST,
   ServiceItem,
   SiteSettings,
@@ -41,6 +42,7 @@ import { ProjectDetailPage } from './components/ProjectDetailPage';
 import { ContactPage } from './components/ContactPage';
 import { NotFoundPage, PrivacyPolicyPage } from './components/PrivacyAndNotFoundPages';
 import { AdminPortal } from './components/AdminPortal';
+import { BackToTopButton } from './components/BackToTopButton';
 
 export default function App() {
   const { pathname, search } = useLocationPath();
@@ -79,7 +81,9 @@ export default function App() {
         const docs: ProjectItem[] = snapshot.docs.map((docSnap) => {
           const data = docSnap.data();
           const mediaType = data.mediaType === 'video' ? 'video' : 'image';
-          const mediaUrl = typeof data.mediaUrl === 'string' ? data.mediaUrl : '';
+          const mediaUrl = resolveStudioMediaUrl(
+            typeof data.mediaUrl === 'string' ? data.mediaUrl : ''
+          );
           const id = typeof data.id === 'string' ? data.id : docSnap.id;
           return {
             id,
@@ -198,7 +202,7 @@ export default function App() {
                 id: String(data.id ?? d.id),
                 label: String(data.label ?? 'Studio Asset'),
                 filename: String(data.filename ?? ''),
-                url: String(data.url ?? ''),
+                url: resolveStudioMediaUrl(String(data.url ?? '')),
                 mediaType: data.mediaType === 'video' ? 'video' : 'image',
                 aspectRatio: data.aspectRatio,
                 source: data.source === 'external' || data.source === 'upload' ? data.source : 'studio',
@@ -229,13 +233,20 @@ export default function App() {
               ...p,
               name: p.name || prev.name,
               displayName: (p.displayName || p.name || prev.displayName).toUpperCase(),
-              portraitImage: p.portraitUrl || p.portraitImage || prev.portraitImage,
+              portraitImage: resolveStudioMediaUrl(
+                p.portraitUrl || p.portraitImage || prev.portraitImage
+              ),
               portraitAlt: p.portraitAlt || prev.portraitAlt,
-              laptopMockupImage: p.laptopMockupUrl || p.laptopMockupImage || prev.laptopMockupImage,
+              laptopMockupImage: resolveStudioMediaUrl(
+                p.laptopMockupUrl || p.laptopMockupImage || prev.laptopMockupImage
+              ),
               laptopMockupAlt: p.laptopMockupAlt || prev.laptopMockupAlt,
               heroBackgroundGallery:
                 Array.isArray(p.heroBackgroundGallery) && p.heroBackgroundGallery.length > 0
-                  ? p.heroBackgroundGallery
+                  ? p.heroBackgroundGallery.map((frame) => ({
+                      src: resolveStudioMediaUrl(frame.src),
+                      alt: frame.alt || 'Studio hero background visual',
+                    }))
                   : prev.heroBackgroundGallery,
               contact: { ...prev.contact, ...(p.contact ?? {}) },
               stats: Array.isArray(p.stats) && p.stats.length > 0 ? p.stats : prev.stats,
@@ -253,6 +264,9 @@ export default function App() {
             setLiveSettings((prev) => ({
               ...prev,
               ...incoming,
+              logoUrl: resolveStudioMediaUrl(incoming.logoUrl || prev.logoUrl),
+              faviconUrl: resolveStudioMediaUrl(incoming.faviconUrl || prev.faviconUrl),
+              ogImageUrl: resolveStudioMediaUrl(incoming.ogImageUrl || prev.ogImageUrl),
               navVisibility: {
                 ...prev.navVisibility,
                 ...(incoming.navVisibility ?? {}),
@@ -355,6 +369,14 @@ export default function App() {
     document.title = title;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && desc) metaDesc.setAttribute('content', desc);
+
+    const faviconHref = resolveStudioMediaUrl(
+      liveSettings.faviconUrl || '/assets/aistudio/Logo_Design_276212aa.jpg'
+    );
+    const iconLink = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (iconLink && faviconHref) iconLink.href = faviconHref;
+    const appleLink = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+    if (appleLink && faviconHref) appleLink.href = faviconHref;
   }, [normalizedPath, isAdminRoute, matchedDetailProject, liveSettings, liveProfile]);
 
   const handleOpenInquiry = (subject = '') => {
@@ -491,6 +513,7 @@ export default function App() {
         profile={liveProfile}
         settings={liveSettings}
         currentPath={normalizedPath}
+        isSignedIn={Boolean(user)}
         onOpenInquiry={() => handleOpenInquiry()}
       />
 
@@ -503,6 +526,8 @@ export default function App() {
         settings={liveSettings}
         isSignedIn={Boolean(user)}
       />
+
+      <BackToTopButton />
 
       <InquiryModal
         isOpen={inquiryOpen}

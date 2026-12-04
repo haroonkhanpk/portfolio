@@ -719,9 +719,16 @@ export function AdminPortal({
     return (
       <div className="min-h-screen bg-surface text-on-surface flex flex-col">
         <header className="w-full border-b border-outline bg-surface-container px-6 py-4 flex items-center justify-between">
-          <span className="font-display text-xl tracking-wider uppercase text-on-surface">
-            STUDIO CMS · {settings.wordmark || profile.displayName}
-          </span>
+          <div className="flex items-center gap-3">
+            <img
+              src={settings.logoUrl || '/assets/aistudio/Logo_Design_276212aa.jpg'}
+              alt={settings.wordmark || profile.displayName}
+              className="w-8 h-8 rounded-sm border border-outline object-cover shrink-0"
+            />
+            <span className="font-display text-xl tracking-wider uppercase text-on-surface">
+              STUDIO CMS · {settings.wordmark || profile.displayName}
+            </span>
+          </div>
           <button
             type="button"
             onClick={onExitAdmin}
@@ -973,12 +980,21 @@ export function AdminPortal({
       <aside className="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-outline bg-surface-container flex flex-col justify-between">
         <div className="p-6 flex flex-col gap-6">
           <div className="flex flex-col gap-1.5 border-b border-outline pb-4">
-            <span className="font-body text-[11px] font-semibold tracking-[1.2px] text-primary uppercase">
-              Studio Admin CMS
-            </span>
-            <span className="font-display text-2xl tracking-wider text-on-surface uppercase truncate">
-              {settings.wordmark || profile.displayName}
-            </span>
+            <div className="flex items-center gap-2.5">
+              <img
+                src={settings.logoUrl || '/assets/aistudio/Logo_Design_276212aa.jpg'}
+                alt={settings.wordmark || profile.displayName}
+                className="w-9 h-9 rounded-sm border border-outline object-cover shrink-0"
+              />
+              <div className="min-w-0 flex flex-col">
+                <span className="font-body text-[10px] font-semibold tracking-[1.2px] text-primary uppercase">
+                  Studio Admin CMS
+                </span>
+                <span className="font-display text-xl tracking-wider text-on-surface uppercase truncate">
+                  {settings.wordmark || profile.displayName}
+                </span>
+              </div>
+            </div>
             <span className="font-body text-xs text-on-surface-variant truncate">{user.email}</span>
             <div className="pt-1">
               <span

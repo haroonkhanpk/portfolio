@@ -1,5 +1,15 @@
 export type ProjectCategory = string;
 
+export function resolveStudioMediaUrl(url?: string): string {
+  if (!url) return '';
+  const trimmed = url.trim();
+  const match = trimmed.match(/^https?:\/\/ais-(?:dev|pre)-[^/]+(\/(?:src\/assets|assets)\/.+)$/i);
+  if (match?.[1]) {
+    return match[1];
+  }
+  return trimmed;
+}
+
 export type ProjectAspectRatio = '9:16' | '4:5' | '3:4' | '1:1' | '4:3' | '16:9';
 
 export type ProjectStatus = 'published' | 'draft' | 'archived';
@@ -168,6 +178,8 @@ export interface PageContentConfig {
 export interface SiteSettings {
   siteTitle: string;
   wordmark: string;
+  logoUrl: string;
+  faviconUrl: string;
   availabilityLabel: string;
   defaultSeoTitle: string;
   defaultSeoDescription: string;
@@ -341,6 +353,8 @@ export const DEFAULT_PAGE_CONTENT: PageContentConfig = {
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   siteTitle: 'Amara Brooks — Graphic Designer & Motion Graphic Artist',
   wordmark: 'AMARA BROOKS',
+  logoUrl: '/assets/aistudio/Logo_Design_276212aa.jpg',
+  faviconUrl: '/assets/aistudio/Logo_Design_276212aa.jpg',
   availabilityLabel: 'Available for Freelance',
   defaultSeoTitle: 'Graphic Designer & Motion Graphic Artist Portfolio',
   defaultSeoDescription:
@@ -808,6 +822,60 @@ export const DEFAULT_MEDIA_LIBRARY: MediaAssetItem[] = [
     url: '/src/assets/images/project_motion_graphics_1796400524711.jpg',
     mediaType: 'image',
     aspectRatio: '16:9',
+    source: 'studio',
+  },
+  {
+    id: 'media-hero-studio',
+    label: 'Hero Background — Designer Studio Desk',
+    filename: 'hero_designer_studio_bg_1796401074248.jpg',
+    url: '/src/assets/images/hero_designer_studio_bg_1796401074248.jpg',
+    mediaType: 'image',
+    aspectRatio: '16:9',
+    source: 'studio',
+  },
+  {
+    id: 'media-hero-typography',
+    label: 'Hero Background — Typography Drafting Desk',
+    filename: 'hero_typography_desk_1796401392062.jpg',
+    url: '/src/assets/images/hero_typography_desk_1796401392062.jpg',
+    mediaType: 'image',
+    aspectRatio: '16:9',
+    source: 'studio',
+  },
+  {
+    id: 'media-hero-motion',
+    label: 'Hero Background — Motion Graphics Workstation',
+    filename: 'hero_motion_workstation_1796401391472.jpg',
+    url: '/src/assets/images/hero_motion_workstation_1796401391472.jpg',
+    mediaType: 'image',
+    aspectRatio: '16:9',
+    source: 'studio',
+  },
+  {
+    id: 'media-hero-posters',
+    label: 'Hero Background — Editorial Campaign Table',
+    filename: 'project_social_campaign_1796400525063.jpg',
+    url: '/src/assets/images/project_social_campaign_1796400525063.jpg',
+    mediaType: 'image',
+    aspectRatio: '16:9',
+    source: 'studio',
+  },
+  {
+    id: 'media-laptop-mockup',
+    label: 'Contact Showcase — Laptop Mockup',
+    filename: 'contact_laptop_mockup_1796400526527.jpg',
+    url: '/src/assets/images/contact_laptop_mockup_1796400526527.jpg',
+    mediaType: 'image',
+    aspectRatio: '16:9',
+    source: 'studio',
+  },
+  {
+    id: 'media-brand-logo',
+    label: 'Brand Monogram Logo & Favicon',
+    filename: 'Logo_Design_276212aa.jpg',
+    url: '/assets/aistudio/Logo_Design_276212aa.jpg',
+    mediaType: 'image',
+    aspectRatio: '1:1',
     source: 'studio',
   },
 ];

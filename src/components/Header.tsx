@@ -7,12 +7,14 @@ import {
   DesignerProfile,
   SiteSettings,
 } from '../data/portfolioData';
+import { useLogoAdminHold } from '../hooks/useLogoAdminHold';
 import { navigate } from '../lib/router';
 
 interface HeaderProps {
   profile?: DesignerProfile;
   settings?: SiteSettings;
   currentPath: string;
+  isSignedIn?: boolean;
   onOpenInquiry: () => void;
 }
 
@@ -20,10 +22,18 @@ export function Header({
   profile = DESIGNER_PROFILE,
   settings = DEFAULT_SITE_SETTINGS,
   currentPath,
+  isSignedIn = false,
   onOpenInquiry,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const labels = settings.pageContent?.navLabels ?? DEFAULT_PAGE_CONTENT.navLabels;
+
+  const { holdProgress, handlePointerDown, shouldSuppressClick } = useLogoAdminHold({
+    onTrigger: () => {
+      setMobileMenuOpen(false);
+      navigate(isSignedIn ? '/admin' : '/admin/login');
+    },
+  });
 
   const navItems = [
     { path: '/', label: labels.home || 'Home', visible: true },
@@ -54,16 +64,32 @@ export function Header({
   return (
     <header className="w-full border-b border-outline bg-surface sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-6">
-        {/* Zone 1: Brand Wordmark */}
+        {/* Zone 1: Brand Logo & Wordmark (Hold 15s for Admin Login) */}
         <a
           href="/"
+          onPointerDown={handlePointerDown}
+          onContextMenu={(e) => e.preventDefault()}
           onClick={(e) => {
             e.preventDefault();
+            if (shouldSuppressClick(e)) return;
             handleLinkClick('/');
           }}
-          className="font-display text-xl tracking-wider uppercase text-on-surface whitespace-nowrap shrink-0 hover:text-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="relative inline-flex items-center gap-3 font-display text-xl tracking-wider uppercase text-on-surface whitespace-nowrap shrink-0 select-none touch-none hover:text-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
-          {settings.wordmark || profile.displayName}
+          <img
+            src={settings.logoUrl || '/assets/aistudio/Logo_Design_276212aa.jpg'}
+            alt={settings.wordmark || profile.displayName}
+            draggable={false}
+            className="w-9 h-9 rounded-sm border border-outline object-cover shrink-0 pointer-events-none"
+          />
+          <span>{settings.wordmark || profile.displayName}</span>
+          {holdProgress > 0 && (
+            <span
+              aria-hidden="true"
+              className="absolute left-0 -bottom-1.5 h-[2px] bg-primary transition-all duration-100"
+              style={{ width: `${holdProgress}%` }}
+            />
+          )}
         </a>
 
         {/* Zone 2: Multi-Page Navigation Links */}

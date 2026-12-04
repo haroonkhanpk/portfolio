@@ -9,6 +9,7 @@ import {
   EXPERIENCE_LIST,
   PROCESS_STAGES,
   ProjectItem,
+  resolveStudioMediaUrl,
   SERVICES_LIST,
   SKILLS_LIST,
 } from '../data/portfolioData';
@@ -21,8 +22,6 @@ export interface SyncSummary {
   mediaCount: number;
   metaDocsCount: number;
 }
-
-const DEFAULT_STUDIO_ORIGIN = 'https://ais-pre-oup7uihukkrt5o3wyl2c4t-1028530351838.asia-east1.run.app';
 
 export async function logAdminActivity(
   actorEmail: string,
@@ -53,17 +52,14 @@ export async function logAdminActivity(
 
 export async function pushAllPortfolioCollections(
   user: User | null,
-  projects: ProjectItem[],
-  customOrigin?: string
+  projects: ProjectItem[]
 ): Promise<SyncSummary> {
-  const origin =
-    customOrigin ?? (typeof window !== 'undefined' ? window.location.origin : DEFAULT_STUDIO_ORIGIN);
   const ownerId = user?.uid ?? 'haroon-khan-91fd0-studio';
 
   // 1. Projects collection
   for (const project of projects) {
     const rawPath = project.mediaType === 'video' ? project.video : project.image;
-    const fullUrl = rawPath?.startsWith('http') ? rawPath : `${origin}${rawPath ?? ''}`;
+    const cleanUrl = resolveStudioMediaUrl(rawPath ?? '');
     const docPath = `projects/${project.id}`;
     try {
       await setDoc(doc(db, 'projects', project.id), {
@@ -80,11 +76,9 @@ export async function pushAllPortfolioCollections(
         duration: project.duration,
         mediaType: project.mediaType,
         aspectRatio: project.aspectRatio ?? (project.mediaType === 'video' ? '9:16' : '4:5'),
-        mediaUrl: fullUrl,
+        mediaUrl: cleanUrl,
         mediaAlt: project.imageAlt ?? project.title,
-        galleryImages: (project.galleryImages ?? []).map((g) =>
-          g.startsWith('http') ? g : `${origin}${g}`
-        ),
+        galleryImages: (project.galleryImages ?? []).map((g) => resolveStudioMediaUrl(g)),
         deliverables: project.deliverables,
         challenge: project.challenge,
         solution: project.solution,
@@ -130,11 +124,11 @@ export async function pushAllPortfolioCollections(
 
   // 4. Media Library collection
   for (const asset of DEFAULT_MEDIA_LIBRARY) {
-    const fullUrl = asset.url.startsWith('http') ? asset.url : `${origin}${asset.url}`;
+    const cleanUrl = resolveStudioMediaUrl(asset.url);
     try {
       await setDoc(doc(db, 'media_library', asset.id), {
         ...asset,
-        url: fullUrl,
+        url: cleanUrl,
         ownerId,
         updatedAt: serverTimestamp(),
       });
@@ -144,8 +138,8 @@ export async function pushAllPortfolioCollections(
   }
 
   // 5. Portfolio Meta documents (about, education, skills, process, experience, settings)
-  const heroGalleryWithUrls = DESIGNER_PROFILE.heroBackgroundGallery.map((item) => ({
-    src: item.src.startsWith('http') ? item.src : `${origin}${item.src}`,
+  const heroGalleryClean = DESIGNER_PROFILE.heroBackgroundGallery.map((item) => ({
+    src: resolveStudioMediaUrl(item.src),
     alt: item.alt,
   }));
 
@@ -163,9 +157,11 @@ export async function pushAllPortfolioCollections(
           story: DESIGNER_PROFILE.story,
           statement: DESIGNER_PROFILE.statement,
           philosophy: DESIGNER_PROFILE.philosophy,
-          portraitUrl: `${origin}${DESIGNER_PROFILE.portraitImage}`,
-          laptopMockupUrl: `${origin}${DESIGNER_PROFILE.laptopMockupImage}`,
-          heroBackgroundGallery: heroGalleryWithUrls,
+          portraitUrl: resolveStudioMediaUrl(DESIGNER_PROFILE.portraitImage),
+          portraitAlt: DESIGNER_PROFILE.portraitAlt,
+          laptopMockupUrl: resolveStudioMediaUrl(DESIGNER_PROFILE.laptopMockupImage),
+          laptopMockupAlt: DESIGNER_PROFILE.laptopMockupAlt,
+          heroBackgroundGallery: heroGalleryClean,
           stats: DESIGNER_PROFILE.stats,
           contact: DESIGNER_PROFILE.contact,
         },
@@ -215,7 +211,7 @@ export async function pushAllPortfolioCollections(
         id: 'settings',
         settings: {
           ...DEFAULT_SITE_SETTINGS,
-          ogImageUrl: `${origin}${DEFAULT_SITE_SETTINGS.ogImageUrl}`,
+          ogImageUrl: resolveStudioMediaUrl(DEFAULT_SITE_SETTINGS.ogImageUrl),
         },
         ownerId,
         updatedAt: serverTimestamp(),
