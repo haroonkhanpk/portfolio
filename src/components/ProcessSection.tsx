@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { Compass, Search, Brush, Sparkles, CheckCircle2 } from 'lucide-react';
-import { DESIGNER_PROFILE, PROCESS_STAGES, ProcessStage } from '../data/portfolioData';
+import {
+  DEFAULT_PAGE_CONTENT,
+  DESIGNER_PROFILE,
+  PROCESS_STAGES,
+  PageContentConfig,
+  ProcessStage,
+} from '../data/portfolioData';
 
 function StageIcon({ name }: { name: ProcessStage['iconName'] }) {
   switch (name) {
@@ -20,11 +26,13 @@ function StageIcon({ name }: { name: ProcessStage['iconName'] }) {
 interface ProcessSectionProps {
   philosophy?: string;
   stages?: ProcessStage[];
+  pageContent?: PageContentConfig;
 }
 
 export function ProcessSection({
   philosophy = DESIGNER_PROFILE.philosophy,
   stages = PROCESS_STAGES,
+  pageContent = DEFAULT_PAGE_CONTENT,
 }: ProcessSectionProps) {
   const [activeStageId, setActiveStageId] = useState<string>(stages[0]?.id ?? 'discover');
 
@@ -40,13 +48,13 @@ export function ProcessSection({
           <div className="lg:col-span-5 flex flex-col gap-8">
             <div className="flex flex-col gap-1">
               <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                Methodology
+                {pageContent.processEyebrow}
               </span>
               <h2
                 id="process-heading"
                 className="font-display text-4xl md:text-[72px] md:leading-[74px] tracking-[1px] text-on-surface uppercase"
               >
-                Work Process
+                {pageContent.processHeading}
               </h2>
             </div>
 
@@ -55,7 +63,7 @@ export function ProcessSection({
               className="bg-surface-container border border-outline p-8 rounded-sm flex flex-col gap-4"
             >
               <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                Creative Philosophy
+                {pageContent.philosophyLabel}
               </span>
               <blockquote className="flex flex-col gap-2">
                 <span

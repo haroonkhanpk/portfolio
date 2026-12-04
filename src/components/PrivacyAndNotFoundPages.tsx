@@ -1,36 +1,36 @@
 import { ArrowLeft } from 'lucide-react';
-import { DesignerProfile } from '../data/portfolioData';
+import {
+  DEFAULT_PAGE_CONTENT,
+  DesignerProfile,
+  PageContentConfig,
+} from '../data/portfolioData';
 import { navigate } from '../lib/router';
 
-export function PrivacyPolicyPage({ profile }: { profile: DesignerProfile }) {
+export function PrivacyPolicyPage({
+  profile,
+  pageContent = DEFAULT_PAGE_CONTENT,
+}: {
+  profile: DesignerProfile;
+  pageContent?: PageContentConfig;
+}) {
   return (
     <section className="w-full bg-surface py-16 md:py-24">
       <div className="max-w-3xl mx-auto px-4 md:px-8 flex flex-col gap-8">
         <div className="border-b border-outline pb-6">
           <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-            Legal &amp; Data Handling
+            {pageContent.privacyEyebrow}
           </span>
           <h1 className="font-display text-5xl text-on-surface uppercase mt-2">
-            Privacy Policy
+            {pageContent.privacyHeading}
           </h1>
         </div>
 
         <div className="flex flex-col gap-6 font-body text-sm leading-relaxed text-on-surface-variant">
+          <p>{pageContent.privacyParagraph1}</p>
+          <p>{pageContent.privacyParagraph2}</p>
           <p>
-            This portfolio website collects only the information you voluntarily submit through the
-            Contact or Start a Project inquiry forms (your name, email address, optional company or
-            budget details, and project brief).
-          </p>
-          <p>
-            Inquiry submissions are stored securely in Google Cloud Firestore solely for the purpose
-            of reviewing your project brief and replying to your request. Your data is never sold or
-            shared with third-party advertisers.
-          </p>
-          <p>
-            Aggregate traffic analytics may be measured using Firebase Analytics to understand
-            general portfolio readership. You may request deletion of any submitted inquiry by
-            emailing{' '}
-            <span className="text-on-surface font-medium">{profile.contact.email}</span>.
+            {pageContent.privacyParagraph3}{' '}
+            <span className="text-on-surface font-medium">{profile.contact.email}</span>
           </p>
         </div>
 
@@ -49,15 +49,20 @@ export function PrivacyPolicyPage({ profile }: { profile: DesignerProfile }) {
   );
 }
 
-export function NotFoundPage() {
+export function NotFoundPage({
+  pageContent = DEFAULT_PAGE_CONTENT,
+}: {
+  pageContent?: PageContentConfig;
+}) {
   return (
     <section className="w-full bg-surface py-28 px-4 md:px-8">
       <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-6 border border-outline bg-surface-container p-10 rounded-sm">
         <span className="font-display text-7xl text-primary">404</span>
-        <h1 className="font-display text-4xl text-on-surface uppercase">Page Not Found</h1>
+        <h1 className="font-display text-4xl text-on-surface uppercase">
+          {pageContent.notFoundHeading}
+        </h1>
         <p className="font-body text-sm text-on-surface-variant">
-          The page you requested does not exist or has moved. Return to the main portfolio or
-          explore selected projects.
+          {pageContent.notFoundMessage}
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <button

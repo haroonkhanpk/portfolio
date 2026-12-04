@@ -1,12 +1,20 @@
 import { ArrowRight, Check } from 'lucide-react';
-import { ServiceItem } from '../data/portfolioData';
+import {
+  DEFAULT_PAGE_CONTENT,
+  PageContentConfig,
+  ServiceItem,
+} from '../data/portfolioData';
 import { navigate } from '../lib/router';
 
 interface ServicesPreviewProps {
   services: ServiceItem[];
+  pageContent?: PageContentConfig;
 }
 
-export function ServicesPreviewSection({ services }: ServicesPreviewProps) {
+export function ServicesPreviewSection({
+  services,
+  pageContent = DEFAULT_PAGE_CONTENT,
+}: ServicesPreviewProps) {
   const published = services
     .filter((s) => s.status === 'published')
     .sort((a, b) => a.sortOrder - b.sortOrder)
@@ -24,13 +32,13 @@ export function ServicesPreviewSection({ services }: ServicesPreviewProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline pb-6">
           <div className="flex flex-col gap-1">
             <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-              Studio Capabilities
+              {pageContent.servicesHomeEyebrow}
             </span>
             <h2
               id="services-preview-heading"
               className="font-display text-4xl md:text-[64px] md:leading-[68px] tracking-[1px] text-on-surface uppercase"
             >
-              Services
+              {pageContent.servicesHomeHeading}
             </h2>
           </div>
 
@@ -42,7 +50,7 @@ export function ServicesPreviewSection({ services }: ServicesPreviewProps) {
             }}
             className="group inline-flex items-center gap-2 px-4 py-2.5 border border-outline bg-surface text-on-surface rounded-sm font-body text-xs font-semibold tracking-[1px] uppercase whitespace-nowrap shrink-0 hover:border-primary hover:text-primary"
           >
-            <span>Explore All Services</span>
+            <span>{pageContent.servicesHomeCta}</span>
             <ArrowRight className="w-4 h-4 text-primary transition-transform group-hover:translate-x-1" />
           </a>
         </div>
@@ -86,9 +94,13 @@ export function ServicesPreviewSection({ services }: ServicesPreviewProps) {
 
 interface ServicesPageProps {
   services: ServiceItem[];
+  pageContent?: PageContentConfig;
 }
 
-export function ServicesPage({ services }: ServicesPageProps) {
+export function ServicesPage({
+  services,
+  pageContent = DEFAULT_PAGE_CONTENT,
+}: ServicesPageProps) {
   const published = services
     .filter((s) => s.status === 'published')
     .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -99,14 +111,13 @@ export function ServicesPage({ services }: ServicesPageProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-outline pb-8">
           <div className="flex flex-col gap-2 max-w-2xl">
             <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-              Creative Direction &amp; Execution
+              {pageContent.servicesPageEyebrow}
             </span>
             <h1 className="font-display text-5xl md:text-[84px] md:leading-[84px] tracking-[1px] text-on-surface uppercase">
-              Services
+              {pageContent.servicesPageHeading}
             </h1>
             <p className="font-body text-base leading-relaxed text-on-surface-variant pt-1">
-              Focused graphic design, social campaign key visuals, and 1080p motion production built
-              for clarity, visual impact, and real commercial delivery.
+              {pageContent.servicesPageDescription}
             </p>
           </div>
 
@@ -118,7 +129,7 @@ export function ServicesPage({ services }: ServicesPageProps) {
             }}
             className="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3.5 rounded-sm font-body text-xs font-semibold tracking-[1.2px] uppercase whitespace-nowrap shrink-0 hover:bg-secondary"
           >
-            <span>Request a Quote</span>
+            <span>{pageContent.servicesPageCta}</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>

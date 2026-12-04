@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import {
+  DEFAULT_PAGE_CONTENT,
   EDUCATION_LIST,
   EducationItem,
+  PageContentConfig,
   ProjectCategory,
   SKILLS_LIST,
   SkillItem,
@@ -11,12 +13,14 @@ import {
 interface CredentialsSectionProps {
   education?: EducationItem[];
   skills?: SkillItem[];
+  pageContent?: PageContentConfig;
   onFilterProjectsBySkill: (category: ProjectCategory) => void;
 }
 
 export function CredentialsSection({
   education = EDUCATION_LIST,
   skills = SKILLS_LIST,
+  pageContent = DEFAULT_PAGE_CONTENT,
   onFilterProjectsBySkill,
 }: CredentialsSectionProps) {
   const [selectedSkill, setSelectedSkill] = useState<SkillItem>(skills[0] ?? SKILLS_LIST[0]);
@@ -39,13 +43,13 @@ export function CredentialsSection({
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="flex flex-col gap-1 border-b border-outline pb-4">
               <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                Background
+                {pageContent.educationEyebrow}
               </span>
               <h2
                 id="credentials-heading"
                 className="font-display text-3xl md:text-4xl text-on-surface uppercase tracking-[0.5px]"
               >
-                Education
+                {pageContent.educationHeading}
               </h2>
             </div>
 
@@ -78,10 +82,10 @@ export function CredentialsSection({
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="flex flex-col gap-1 border-b border-outline pb-4">
               <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                Capabilities &amp; Tools
+                {pageContent.skillsEyebrow}
               </span>
               <h2 className="font-display text-3xl md:text-4xl text-on-surface uppercase tracking-[0.5px]">
-                Skills
+                {pageContent.skillsHeading}
               </h2>
             </div>
 

@@ -1,4 +1,5 @@
 import {
+  DEFAULT_PAGE_CONTENT,
   DEFAULT_SITE_SETTINGS,
   DesignerProfile,
   DESIGNER_PROFILE,
@@ -17,13 +18,14 @@ export function Footer({
   settings = DEFAULT_SITE_SETTINGS,
   isSignedIn,
 }: FooterProps) {
+  const labels = settings.pageContent?.navLabels ?? DEFAULT_PAGE_CONTENT.navLabels;
   const publicLinks = [
-    { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/projects', label: 'Projects' },
-    { path: '/services', label: 'Services' },
-    { path: '/contact', label: 'Contact' },
-    { path: '/privacy', label: 'Privacy Policy' },
+    { path: '/', label: labels.home || 'Home' },
+    { path: '/about', label: labels.about || 'About' },
+    { path: '/projects', label: labels.projects || 'Projects' },
+    { path: '/services', label: labels.services || 'Services' },
+    { path: '/contact', label: labels.contact || 'Contact' },
+    { path: '/privacy', label: settings.pageContent?.privacyHeading || 'Privacy Policy' },
   ];
 
   return (

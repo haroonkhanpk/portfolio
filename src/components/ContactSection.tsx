@@ -1,16 +1,23 @@
 import { useState } from 'react';
 import { navigate } from '../lib/router';
 import { ArrowRight, Check, Copy } from 'lucide-react';
-import { DESIGNER_PROFILE, DesignerProfile } from '../data/portfolioData';
+import {
+  DEFAULT_PAGE_CONTENT,
+  DESIGNER_PROFILE,
+  DesignerProfile,
+  PageContentConfig,
+} from '../data/portfolioData';
 import { ResilientImage } from './ResilientImage';
 
 interface ContactSectionProps {
   profile?: DesignerProfile;
+  pageContent?: PageContentConfig;
   onOpenInquiry: () => void;
 }
 
 export function ContactSection({
   profile = DESIGNER_PROFILE,
+  pageContent = DEFAULT_PAGE_CONTENT,
   onOpenInquiry,
 }: ContactSectionProps) {
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
@@ -39,19 +46,16 @@ export function ContactSection({
           <div className="lg:col-span-7 flex flex-col gap-8">
             <div className="flex flex-col gap-4">
               <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                Get In Touch
+                {pageContent.contactHomeEyebrow}
               </span>
               <h2
                 id="contact-heading"
                 className="font-display text-4xl md:text-[72px] md:leading-[74px] tracking-[1px] text-on-surface uppercase text-balance"
               >
-                Let&apos;s Work
-                <br />
-                Together
+                {pageContent.contactHomeHeading}
               </h2>
               <p className="font-body text-base leading-[26px] text-on-surface-variant max-w-prose text-pretty">
-                I&apos;m open to exciting projects, collaborations, and creative
-                opportunities. Let&apos;s create something meaningful together.
+                {pageContent.contactHomeDescription}
               </p>
             </div>
 
@@ -123,7 +127,7 @@ export function ContactSection({
                 onClick={onOpenInquiry}
                 className="group inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-sm font-body text-[13px] font-semibold tracking-[1.2px] uppercase whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <span>Available for Freelance</span>
+                <span>{pageContent.contactHomeCta}</span>
                 <ArrowRight
                   className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -138,7 +142,7 @@ export function ContactSection({
                 }}
                 className="inline-flex items-center px-6 py-4 border border-outline bg-surface text-on-surface rounded-sm font-body text-[13px] font-semibold tracking-[1.2px] uppercase whitespace-nowrap shrink-0 hover:border-primary hover:text-primary transition-colors duration-150"
               >
-                Full Project Brief Form
+                {pageContent.contactHomeSecondaryCta}
               </a>
             </div>
           </div>

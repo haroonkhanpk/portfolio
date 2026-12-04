@@ -1,13 +1,24 @@
 import { ArrowRight } from 'lucide-react';
-import { DESIGNER_PROFILE, DesignerProfile } from '../data/portfolioData';
+import {
+  DEFAULT_PAGE_CONTENT,
+  DESIGNER_PROFILE,
+  DesignerProfile,
+  PageContentConfig,
+} from '../data/portfolioData';
 import { navigate } from '../lib/router';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
   profile?: DesignerProfile;
+  pageContent?: PageContentConfig;
 }
 
-export function HeroSection({ profile = DESIGNER_PROFILE }: HeroSectionProps) {
+export function HeroSection({
+  profile = DESIGNER_PROFILE,
+  pageContent = DEFAULT_PAGE_CONTENT,
+}: HeroSectionProps) {
+  const greetingText = pageContent.heroGreeting || profile.greeting;
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -18,7 +29,7 @@ export function HeroSection({ profile = DESIGNER_PROFILE }: HeroSectionProps) {
         <div className="flex h-full w-max animate-hero-scroll-lr">
           {profile.heroBackgroundGallery.map((frame, idx) => (
             <div
-              key={frame.src}
+              key={`${frame.src}-${idx}`}
               className={`h-full w-[80vw] sm:w-[60vw] md:w-[50vw] shrink-0 overflow-hidden ${
                 idx > 0 ? 'border-l border-outline/60' : ''
               }`}
@@ -38,7 +49,7 @@ export function HeroSection({ profile = DESIGNER_PROFILE }: HeroSectionProps) {
         {/* Bold Editorial Masthead */}
         <div className="w-full flex justify-center items-center select-none overflow-hidden">
           <span className="font-display text-[64px] sm:text-[108px] md:text-[148px] lg:text-[172px] text-primary uppercase tracking-[2px] text-center leading-[0.9] drop-shadow-[0_6px_28px_rgba(0,27,23,0.92)]">
-            PORTFOLIO
+            {pageContent.heroMasthead || 'PORTFOLIO'}
           </span>
         </div>
 
@@ -46,7 +57,7 @@ export function HeroSection({ profile = DESIGNER_PROFILE }: HeroSectionProps) {
         <div className="max-w-xl bg-surface/80 backdrop-blur-xs border border-outline/80 p-6 md:p-8 rounded-sm flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
             <span className="font-body text-[13px] font-semibold tracking-[1.2px] text-primary uppercase">
-              {profile.greeting}
+              {greetingText}
             </span>
             <h1
               id="hero-heading"
@@ -73,7 +84,7 @@ export function HeroSection({ profile = DESIGNER_PROFILE }: HeroSectionProps) {
               className="group inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-sm uppercase whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span className="font-body text-[13px] font-semibold tracking-[1.2px]">
-                View Projects
+                {pageContent.heroPrimaryCta || 'View Projects'}
               </span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
@@ -89,7 +100,7 @@ export function HeroSection({ profile = DESIGNER_PROFILE }: HeroSectionProps) {
               }}
               className="inline-flex items-center px-5 py-3 border border-outline bg-surface-container text-on-surface rounded-sm font-body text-[13px] font-semibold tracking-[1.2px] uppercase whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              About Me
+              {pageContent.heroSecondaryCta || 'About Me'}
             </a>
 
             <a
@@ -100,7 +111,7 @@ export function HeroSection({ profile = DESIGNER_PROFILE }: HeroSectionProps) {
               }}
               className="inline-flex items-center px-5 py-3 border border-outline bg-surface-container text-primary rounded-sm font-body text-[13px] font-semibold tracking-[1.2px] uppercase whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-primary hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              Start a Project
+              {pageContent.heroTertiaryCta || 'Start a Project'}
             </a>
           </div>
         </div>

@@ -100,6 +100,71 @@ export interface MediaAssetItem {
   source: 'studio' | 'upload' | 'external';
 }
 
+export interface PageContentConfig {
+  heroMasthead: string;
+  heroGreeting: string;
+  heroPrimaryCta: string;
+  heroSecondaryCta: string;
+  heroTertiaryCta: string;
+  aboutEyebrow: string;
+  aboutHeading: string;
+  aboutReadMoreLabel: string;
+  aboutPortraitCaption: string;
+  aboutBioCta: string;
+  aboutServicesCta: string;
+  projectsHomeEyebrow: string;
+  projectsHomeHeading: string;
+  projectsArchiveEyebrow: string;
+  projectsArchiveHeading: string;
+  projectsArchiveDescription: string;
+  servicesHomeEyebrow: string;
+  servicesHomeHeading: string;
+  servicesHomeCta: string;
+  servicesPageEyebrow: string;
+  servicesPageHeading: string;
+  servicesPageDescription: string;
+  servicesPageCta: string;
+  educationEyebrow: string;
+  educationHeading: string;
+  skillsEyebrow: string;
+  skillsHeading: string;
+  processEyebrow: string;
+  processHeading: string;
+  philosophyLabel: string;
+  contactHomeEyebrow: string;
+  contactHomeHeading: string;
+  contactHomeDescription: string;
+  contactHomeCta: string;
+  contactHomeSecondaryCta: string;
+  aboutPageEyebrow: string;
+  aboutPageHeading: string;
+  aboutPageCapabilitiesEyebrow: string;
+  aboutPageCapabilitiesHeading: string;
+  aboutPageExperienceEyebrow: string;
+  aboutPageExperienceHeading: string;
+  aboutPageEducationEyebrow: string;
+  aboutPageEducationHeading: string;
+  aboutPageSkillsEyebrow: string;
+  aboutPageSkillsHeading: string;
+  contactPageEyebrow: string;
+  contactPageHeading: string;
+  contactPageDescription: string;
+  privacyEyebrow: string;
+  privacyHeading: string;
+  privacyParagraph1: string;
+  privacyParagraph2: string;
+  privacyParagraph3: string;
+  notFoundHeading: string;
+  notFoundMessage: string;
+  navLabels: {
+    home: string;
+    about: string;
+    projects: string;
+    services: string;
+    contact: string;
+  };
+}
+
 export interface SiteSettings {
   siteTitle: string;
   wordmark: string;
@@ -122,6 +187,7 @@ export interface SiteSettings {
     linkedin: string;
     dribbble: string;
   };
+  pageContent: PageContentConfig;
 }
 
 export interface ActivityLogEntry {
@@ -130,6 +196,20 @@ export interface ActivityLogEntry {
   action: string;
   entityType: string;
   entityTitle: string;
+  createdAtLabel?: string;
+}
+
+export type UserRole = 'super_admin' | 'admin' | 'user';
+export type UserAccountStatus = 'active' | 'suspended';
+
+export interface UserAccountRecord {
+  uid: string;
+  email: string;
+  displayName: string;
+  role: UserRole;
+  status: UserAccountStatus;
+  notes?: string;
+  createdBy?: string;
   createdAtLabel?: string;
 }
 
@@ -185,6 +265,79 @@ export const DESIGNER_PROFILE = {
 
 export type DesignerProfile = typeof DESIGNER_PROFILE;
 
+export const DEFAULT_PAGE_CONTENT: PageContentConfig = {
+  heroMasthead: 'PORTFOLIO',
+  heroGreeting: "Hello, I'm",
+  heroPrimaryCta: 'View Projects',
+  heroSecondaryCta: 'About Me',
+  heroTertiaryCta: 'Start a Project',
+  aboutEyebrow: 'About The Designer',
+  aboutHeading: 'About Me',
+  aboutReadMoreLabel: 'Read Full Story',
+  aboutPortraitCaption: 'Studio Portrait',
+  aboutBioCta: 'Explore Full Bio & Experience',
+  aboutServicesCta: 'View Services',
+  projectsHomeEyebrow: 'Curated Archive',
+  projectsHomeHeading: 'Selected Projects',
+  projectsArchiveEyebrow: 'Portfolio Archive',
+  projectsArchiveHeading: 'All Selected Work',
+  projectsArchiveDescription:
+    'Complete archive of brand identities, commercial posters, vector emblems, and 1080p social motion reels. Select any work to open its dedicated case study.',
+  servicesHomeEyebrow: 'Studio Capabilities',
+  servicesHomeHeading: 'Services',
+  servicesHomeCta: 'Explore All Services',
+  servicesPageEyebrow: 'Creative Direction & Execution',
+  servicesPageHeading: 'Services',
+  servicesPageDescription:
+    'Focused graphic design, social campaign key visuals, and 1080p motion production built for clarity, visual impact, and real commercial delivery.',
+  servicesPageCta: 'Request a Quote',
+  educationEyebrow: 'Background',
+  educationHeading: 'Education',
+  skillsEyebrow: 'Capabilities & Tools',
+  skillsHeading: 'Skills',
+  processEyebrow: 'Methodology',
+  processHeading: 'Work Process',
+  philosophyLabel: 'Creative Philosophy',
+  contactHomeEyebrow: 'Get In Touch',
+  contactHomeHeading: "Let's Work Together",
+  contactHomeDescription:
+    "I'm open to exciting projects, collaborations, and creative opportunities. Let's create something meaningful together.",
+  contactHomeCta: 'Available for Freelance',
+  contactHomeSecondaryCta: 'Full Project Brief Form',
+  aboutPageEyebrow: 'Designer Profile',
+  aboutPageHeading: 'A Little About Me',
+  aboutPageCapabilitiesEyebrow: 'Capabilities',
+  aboutPageCapabilitiesHeading: 'What I Do',
+  aboutPageExperienceEyebrow: 'Career Milestones',
+  aboutPageExperienceHeading: 'Experience',
+  aboutPageEducationEyebrow: 'Academic & Certifications',
+  aboutPageEducationHeading: 'Education',
+  aboutPageSkillsEyebrow: 'Tools & Craft',
+  aboutPageSkillsHeading: 'Skills & Software',
+  contactPageEyebrow: 'Start a Conversation',
+  contactPageHeading: 'Have a Project in Mind?',
+  contactPageDescription:
+    'Share your creative brief, launch timeline, and goals. Every inquiry goes directly into my Studio Inbox for personal review.',
+  privacyEyebrow: 'Legal & Data Handling',
+  privacyHeading: 'Privacy Policy',
+  privacyParagraph1:
+    'This portfolio website collects only the information you voluntarily submit through the Contact or Start a Project inquiry forms (your name, email address, optional company or budget details, and project brief).',
+  privacyParagraph2:
+    'Inquiry submissions are stored securely in Google Cloud Firestore solely for the purpose of reviewing your project brief and replying to your request. Your data is never sold or shared with third-party advertisers.',
+  privacyParagraph3:
+    'Aggregate traffic analytics may be measured using Firebase Analytics to understand general portfolio readership. You may request deletion of any submitted inquiry by contacting our studio email.',
+  notFoundHeading: 'Page Not Found',
+  notFoundMessage:
+    'The page you requested does not exist or has moved. Return to the main portfolio or explore selected projects.',
+  navLabels: {
+    home: 'Home',
+    about: 'About',
+    projects: 'Projects',
+    services: 'Services',
+    contact: 'Contact',
+  },
+};
+
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   siteTitle: 'Amara Brooks — Graphic Designer & Motion Graphic Artist',
   wordmark: 'AMARA BROOKS',
@@ -208,6 +361,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     linkedin: 'https://linkedin.com',
     dribbble: 'https://dribbble.com',
   },
+  pageContent: DEFAULT_PAGE_CONTENT,
 };
 
 export const CATEGORIES_LIST: CategoryItem[] = [

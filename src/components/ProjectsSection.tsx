@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { ArrowUpRight, Play, Search } from 'lucide-react';
 import {
   CategoryItem,
+  DEFAULT_PAGE_CONTENT,
+  PageContentConfig,
   ProjectAspectRatio,
   ProjectCategory,
   ProjectItem,
@@ -18,6 +20,7 @@ interface ProjectsSectionProps {
   showAllProjects: boolean;
   onToggleShowAll: () => void;
   isArchivePage?: boolean;
+  pageContent?: PageContentConfig;
 }
 
 function getAspectClass(ratio?: ProjectAspectRatio, mediaType?: 'image' | 'video'): string {
@@ -47,6 +50,7 @@ export function ProjectsSection({
   showAllProjects,
   onToggleShowAll,
   isArchivePage = false,
+  pageContent = DEFAULT_PAGE_CONTENT,
 }: ProjectsSectionProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [pageLimit, setPageLimit] = useState(9);
@@ -131,7 +135,9 @@ export function ProjectsSection({
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-3 text-xs font-medium tracking-[1px] uppercase">
               <span className="text-primary">
-                {isArchivePage ? 'Portfolio Archive' : 'Curated Archive'}
+                {isArchivePage
+                  ? pageContent.projectsArchiveEyebrow
+                  : pageContent.projectsHomeEyebrow}
               </span>
               <span className="text-on-surface-variant" aria-hidden="true">
                 ·
@@ -144,12 +150,13 @@ export function ProjectsSection({
               id="projects-heading"
               className="font-display text-4xl md:text-[72px] md:leading-[74px] tracking-[1px] text-on-surface uppercase"
             >
-              {isArchivePage ? 'All Selected Work' : 'Selected Projects'}
+              {isArchivePage
+                ? pageContent.projectsArchiveHeading
+                : pageContent.projectsHomeHeading}
             </h1>
             {isArchivePage && (
               <p className="font-body text-sm text-on-surface-variant max-w-2xl pt-1">
-                Complete archive of brand identities, commercial posters, vector emblems, and
-                1080p social motion reels. Select any work to open its dedicated case study.
+                {pageContent.projectsArchiveDescription}
               </p>
             )}
           </div>

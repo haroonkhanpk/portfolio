@@ -21,10 +21,26 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function userDocExists() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function userDocData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'haroonlegi@gmail.com' ||
+        (userDocExists() && userDocData().role == 'super_admin' && userDocData().status == 'active')
+      );
+    }
+
     function isAdmin() {
       return isSignedIn() && (
+        isSuperAdmin() ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
-        request.auth.token.email == 'haroonlegi@gmail.com'
+        (userDocExists() && userDocData().role == 'admin' && userDocData().status == 'active')
       );
     }
 
@@ -64,7 +80,7 @@ service cloud.firestore {
         && (!('seoTitle' in data) || (data.seoTitle is string && data.seoTitle.size() <= 160))
         && (!('seoDescription' in data) || (data.seoDescription is string && data.seoDescription.size() <= 320))
         && (!('featured' in data) || data.featured is bool)
-        && data.ownerId is string && data.ownerId == request.auth.uid
+        && data.ownerId is string && (data.ownerId == request.auth.uid || isAdmin())
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -77,7 +93,7 @@ service cloud.firestore {
         && (!('items' in data) || (data.items is list && data.items.size() <= 40))
         && (!('profile' in data) || data.profile is map)
         && (!('settings' in data) || data.settings is map)
-        && data.ownerId is string && data.ownerId == request.auth.uid
+        && data.ownerId is string && (data.ownerId == request.auth.uid || isAdmin())
         && data.updatedAt is timestamp;
     }
 
@@ -103,57 +119,60 @@ service cloud.firestore {
     }
 
     function isValidUserProfile(data, userId) {
-      return data.keys().hasAll(['uid', 'email', 'createdAt'])
-        && data.keys().hasOnly(['uid', 'email', 'displayName', 'createdAt'])
-        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+      return data.keys().hasAll(['uid', 'email', 'role', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'email', 'displayName', 'role', 'status', 'notes', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
         && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+        && data.role in ['super_admin', 'admin', 'user']
+        && data.status in ['active', 'suspended']
         && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
-        && data.createdAt is timestamp;
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 200))
+        && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 180))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
     }
 
     match /projects/{projectId} {
       allow get: if isValidId(projectId);
       allow list: if true;
-      allow create: if isSignedIn()
+      allow create: if isAdmin()
         && isValidId(projectId)
         && isValidProject(incoming())
         && incoming().id == projectId
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
-      allow update: if isSignedIn()
+      allow update: if isAdmin()
         && isValidId(projectId)
         && isValidProject(incoming())
-        && (existing().ownerId == request.auth.uid || isAdmin())
-        && (incoming().ownerId == existing().ownerId || isAdmin())
         && (incoming().createdAt == existing().createdAt || isAdmin())
         && incoming().updatedAt == request.time;
-      allow delete: if isSignedIn()
-        && isValidId(projectId)
-        && (existing().ownerId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin() && isValidId(projectId);
     }
 
     match /categories/{categoryId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn() && isValidId(categoryId);
+      allow create, update, delete: if isAdmin() && isValidId(categoryId);
     }
 
     match /services/{serviceId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn() && isValidId(serviceId);
+      allow create, update, delete: if isAdmin() && isValidId(serviceId);
     }
 
     match /media_library/{mediaId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn() && isValidId(mediaId);
+      allow create, update, delete: if isAdmin() && isValidId(mediaId);
     }
 
     match /portfolio_meta/{metaId} {
       allow get, list: if true;
-      allow create, update: if isSignedIn()
+      allow create, update: if isAdmin()
         && isValidId(metaId)
         && isValidPortfolioMeta(incoming(), metaId)
         && incoming().updatedAt == request.time;
-      allow delete: if isAdmin() && isValidId(metaId);
+      allow delete: if isSuperAdmin() && isValidId(metaId);
     }
 
     match /inquiries/{inquiryId} {
@@ -175,19 +194,39 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow get: if isSignedIn() && request.auth.uid == userId && isValidId(userId);
+      allow get: if isValidId(userId) && (isSuperAdmin() || (isSignedIn() && request.auth.uid == userId));
+      allow list: if isSuperAdmin();
       allow create: if isSignedIn()
-        && request.auth.uid == userId
         && isValidId(userId)
         && isValidUserProfile(incoming(), userId)
-        && incoming().createdAt == request.time;
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin() ||
+          (
+            request.auth.uid == userId &&
+            (
+              (incoming().role == 'user' && incoming().status == 'active') ||
+              (request.auth.token.email == 'haroonlegi@gmail.com' && incoming().role == 'super_admin' && incoming().status == 'active')
+            )
+          )
+        );
       allow update: if isSignedIn()
-        && request.auth.uid == userId
         && isValidId(userId)
         && isValidUserProfile(incoming(), userId)
         && incoming().createdAt == existing().createdAt
-        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName']);
-      allow delete: if false;
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && (
+          isSuperAdmin() ||
+          (
+            request.auth.uid == userId &&
+            incoming().role == existing().role &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+      allow delete: if isSuperAdmin() && isValidId(userId) && request.auth.uid != userId;
     }
 
     match /admins/{adminUid} {

@@ -31,11 +31,16 @@ import {
   Inbox,
   Layers,
   LayoutDashboard,
+  LayoutTemplate,
   LogOut,
   Settings,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
   Tags,
   Trash2,
   UserCog,
+  Users,
 } from 'lucide-react';
 import {
   ActivityLogEntry,
@@ -49,6 +54,9 @@ import {
   ServiceItem,
   SiteSettings,
   SkillItem,
+  UserAccountRecord,
+  UserAccountStatus,
+  UserRole,
 } from '../data/portfolioData';
 import { auth, db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { logAdminActivity, pushAllPortfolioCollections } from '../lib/firestoreSync';
@@ -61,9 +69,14 @@ import {
   ServicesManagerPanel,
   WebsiteSettingsPanel,
 } from './admin/AdminSubPanels';
+import { UsersRolesPanel } from './admin/UsersRolesPanel';
+import { PageEditorPanel } from './admin/PageEditorPanel';
+
+const OWNER_SUPER_ADMIN_EMAIL = 'haroonlegi@gmail.com';
 
 export type AdminPage =
   | 'overview'
+  | 'pages'
   | 'projects'
   | 'categories'
   | 'services'
@@ -72,7 +85,8 @@ export type AdminPage =
   | 'messages'
   | 'media'
   | 'settings'
-  | 'activity';
+  | 'activity'
+  | 'users';
 
 interface InquiryRecord {
   id: string;
@@ -107,11 +121,15 @@ interface AdminPortalProps {
 
 const ADMIN_GROUPS: Array<{
   group: string;
+  superAdminOnly?: boolean;
   items: Array<{ id: AdminPage; path: string; label: string; icon: typeof LayoutDashboard }>;
 }> = [
   {
     group: 'Overview',
-    items: [{ id: 'overview', path: '/admin', label: 'Dashboard', icon: LayoutDashboard }],
+    items: [
+      { id: 'overview', path: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+      { id: 'pages', path: '/admin/pages', label: 'Page Studio (All Pages)', icon: LayoutTemplate },
+    ],
   },
   {
     group: 'Content',
@@ -131,6 +149,11 @@ const ADMIN_GROUPS: Array<{
     ],
   },
   {
+    group: 'Super Admin',
+    superAdminOnly: true,
+    items: [{ id: 'users', path: '/admin/users', label: 'Users & Admins', icon: Users }],
+  },
+  {
     group: 'Settings',
     items: [
       { id: 'settings', path: '/admin/settings', label: 'Website & SEO', icon: Settings },
@@ -141,6 +164,8 @@ const ADMIN_GROUPS: Array<{
 
 function resolveAdminPage(subPath?: string): AdminPage {
   switch (subPath) {
+    case 'pages':
+      return 'pages';
     case 'projects':
       return 'projects';
     case 'categories':
@@ -156,6 +181,8 @@ function resolveAdminPage(subPath?: string): AdminPage {
       return 'messages';
     case 'media':
       return 'media';
+    case 'users':
+      return 'users';
     case 'settings':
     case 'seo':
     case 'navigation':
@@ -215,6 +242,11 @@ export function AdminPortal({
 
   const [activityLogs, setActivityLogs] = useState<ActivityLogEntry[]>([]);
 
+  // DB Role-Based Access Control (RBAC) state
+  const [currentAccount, setCurrentAccount] = useState<UserAccountRecord | null>(null);
+  const [roleLoading, setRoleLoading] = useState<boolean>(false);
+  const [usersList, setUsersList] = useState<UserAccountRecord[]>([]);
+
   // Profile & Experience state
   const [profName, setProfName] = useState(profile.name);
   const [profTitle, setProfTitle] = useState(profile.fullTitle);
@@ -273,10 +305,100 @@ export function AdminPortal({
   useEffect(() => setSkillItems(skills), [skills]);
   useEffect(() => setProcessItems(processStages), [processStages]);
 
+  // Subscribe to current signed-in user's DB role record
   useEffect(() => {
     if (!user) {
+      setCurrentAccount(null);
+      setRoleLoading(false);
+      setUsersList([]);
+      return;
+    }
+
+    setRoleLoading(true);
+    const userEmail = (user.email ?? '').toLowerCase();
+    const isOwner = userEmail === OWNER_SUPER_ADMIN_EMAIL;
+    const userRef = doc(db, 'users', user.uid);
+
+    const unsubUser = onSnapshot(
+      userRef,
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          const dbRole: UserRole =
+            data.role === 'super_admin' || data.role === 'admin' ? data.role : 'user';
+          const dbStatus: UserAccountStatus = data.status === 'suspended' ? 'suspended' : 'active';
+          setCurrentAccount({
+            uid: String(data.uid ?? user.uid),
+            email: String(data.email ?? user.email ?? ''),
+            displayName: String(data.displayName ?? user.displayName ?? 'Studio Member'),
+            role: isOwner ? 'super_admin' : dbRole,
+            status: isOwner ? 'active' : dbStatus,
+            notes: data.notes ? String(data.notes) : '',
+          });
+          setRoleLoading(false);
+
+          if (isOwner && (data.role !== 'super_admin' || data.status !== 'active')) {
+            void updateDoc(userRef, {
+              role: 'super_admin',
+              status: 'active',
+              updatedAt: serverTimestamp(),
+            }).catch(() => {});
+          }
+        } else {
+          const initialRole: UserRole = isOwner ? 'super_admin' : 'user';
+          const fallbackRecord: UserAccountRecord = {
+            uid: user.uid,
+            email: userEmail || user.email || '',
+            displayName: user.displayName || (isOwner ? 'Haroon Khan' : 'Registered User'),
+            role: initialRole,
+            status: 'active',
+            notes: isOwner ? 'Primary Owner' : 'Self-registered account',
+          };
+          setCurrentAccount(fallbackRecord);
+          setRoleLoading(false);
+
+          void setDoc(userRef, {
+            uid: user.uid,
+            email: fallbackRecord.email,
+            displayName: fallbackRecord.displayName,
+            role: initialRole,
+            status: 'active',
+            notes: fallbackRecord.notes,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          }).catch(() => {});
+        }
+      },
+      () => {
+        setCurrentAccount({
+          uid: user.uid,
+          email: user.email ?? '',
+          displayName: user.displayName ?? 'User',
+          role: isOwner ? 'super_admin' : 'user',
+          status: 'active',
+        });
+        setRoleLoading(false);
+      }
+    );
+
+    return () => unsubUser();
+  }, [user]);
+
+  const isOwnerEmail = Boolean(user && (user.email ?? '').toLowerCase() === OWNER_SUPER_ADMIN_EMAIL);
+  const resolvedRole: UserRole = currentAccount?.role ?? (isOwnerEmail ? 'super_admin' : 'user');
+  const resolvedStatus: UserAccountStatus = currentAccount?.status ?? 'active';
+  const hasAdminAccess =
+    Boolean(user) &&
+    resolvedStatus === 'active' &&
+    (resolvedRole === 'super_admin' || resolvedRole === 'admin');
+  const isSuperAdmin = Boolean(user) && resolvedStatus === 'active' && resolvedRole === 'super_admin';
+
+  // Subscribe to protected collections ONLY when DB role grants Admin/Super Admin access
+  useEffect(() => {
+    if (!user || !hasAdminAccess) {
       setInquiries([]);
       setActivityLogs([]);
+      setUsersList([]);
       return;
     }
 
@@ -333,11 +455,38 @@ export function AdminPortal({
       () => {}
     );
 
+    let unsubUsers = () => {};
+    if (isSuperAdmin) {
+      const qUsers = query(collection(db, 'users'), orderBy('createdAt', 'desc'));
+      unsubUsers = onSnapshot(
+        qUsers,
+        (snap) => {
+          setUsersList(
+            snap.docs.map((d) => {
+              const data = d.data();
+              return {
+                uid: String(data.uid ?? d.id),
+                email: String(data.email ?? ''),
+                displayName: String(data.displayName ?? ''),
+                role:
+                  data.role === 'super_admin' || data.role === 'admin' ? data.role : 'user',
+                status: data.status === 'suspended' ? 'suspended' : 'active',
+                notes: data.notes ? String(data.notes) : '',
+                createdBy: data.createdBy ? String(data.createdBy) : '',
+              };
+            })
+          );
+        },
+        () => {}
+      );
+    }
+
     return () => {
       unsubInq();
       unsubLogs();
+      unsubUsers();
     };
-  }, [user]);
+  }, [user, hasAdminAccess, isSuperAdmin]);
 
   const selectedInquiry = inquiries.find((i) => i.id === selectedInquiryId) ?? inquiries[0] ?? null;
 
@@ -384,19 +533,26 @@ export function AdminPortal({
       } else {
         const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
         activeUser = cred.user;
+        const regEmail = (cred.user.email ?? email.trim()).toLowerCase();
+        const assignedRole: UserRole =
+          regEmail === OWNER_SUPER_ADMIN_EMAIL ? 'super_admin' : 'user';
         try {
           await setDoc(doc(db, 'users', cred.user.uid), {
             uid: cred.user.uid,
-            email: cred.user.email ?? email.trim(),
-            displayName: displayName.trim() || 'Studio Designer',
+            email: regEmail,
+            displayName: displayName.trim() || 'Studio Member',
+            role: assignedRole,
+            status: 'active',
+            notes: assignedRole === 'super_admin' ? 'Primary Owner' : 'Self-registered',
             createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
           });
         } catch (err) {
           handleFirestoreError(err, OperationType.WRITE, `users/${cred.user.uid}`);
         }
       }
       setPassword('');
-      await logAdminActivity(activeUser.email ?? 'admin', 'Signed In', 'auth', 'Studio CMS');
+      await logAdminActivity(activeUser.email ?? 'user', 'Signed In', 'auth', 'Studio CMS');
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Authentication failed.';
       if (msg.includes('auth/operation-not-allowed')) {
@@ -456,6 +612,10 @@ export function AdminPortal({
           statement: profStatement.trim(),
           philosophy: profPhilosophy.trim(),
           portraitUrl: profPortraitUrl.trim(),
+          portraitAlt: profile.portraitAlt,
+          laptopMockupUrl: profile.laptopMockupImage,
+          laptopMockupAlt: profile.laptopMockupAlt,
+          heroBackgroundGallery: profile.heroBackgroundGallery,
           stats: profStats,
           contact: {
             email: profEmail.trim(),
@@ -582,8 +742,9 @@ export function AdminPortal({
                 {authMode === 'reset' ? 'Reset Password' : 'Studio Admin Access'}
               </h1>
               <p className="font-body text-xs leading-relaxed text-on-surface-variant">
-                Sign in with Firebase Email &amp; Password to manage projects, categories,
-                services, media assets, and client inquiries.
+                Sign in with Email &amp; Password. Only accounts with an active{' '}
+                <strong className="text-on-surface">super_admin</strong> or{' '}
+                <strong className="text-on-surface">admin</strong> role in Firestore can enter Studio CMS.
               </p>
             </div>
 
@@ -688,10 +849,100 @@ export function AdminPortal({
                   : authMode === 'login'
                   ? 'Sign In to Studio CMS'
                   : authMode === 'register'
-                  ? 'Create Admin Account'
+                  ? 'Register Account (Standard User)'
                   : 'Send Password Reset Email'}
               </button>
             </form>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // Role Verification Loading Gate
+  if (roleLoading) {
+    return (
+      <div className="min-h-screen bg-surface text-on-surface flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-surface-container border border-outline rounded-sm p-8 flex flex-col items-center text-center gap-3">
+          <ShieldCheck className="w-8 h-8 text-primary animate-pulse" />
+          <h1 className="font-display text-2xl uppercase text-on-surface">
+            Verifying Database Role...
+          </h1>
+          <p className="text-xs text-on-surface-variant">
+            Checking permissions in Firestore for <strong className="text-on-surface">{user.email}</strong>.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Strictly Block Non-Admin / Suspended Users
+  if (!hasAdminAccess) {
+    return (
+      <div className="min-h-screen bg-surface text-on-surface flex flex-col">
+        <header className="w-full border-b border-outline bg-surface-container px-6 py-4 flex items-center justify-between">
+          <span className="font-display text-xl tracking-wider uppercase text-on-surface">
+            STUDIO CMS · ACCESS RESTRICTED
+          </span>
+          <button
+            type="button"
+            onClick={onExitAdmin}
+            className="inline-flex items-center gap-2 px-4 py-2 border border-outline bg-surface text-on-surface rounded-sm text-xs font-semibold tracking-[1px] uppercase cursor-pointer hover:border-primary hover:text-primary"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Back to Portfolio</span>
+          </button>
+        </header>
+
+        <main className="flex-1 flex items-center justify-center p-6">
+          <div className="max-w-lg w-full bg-surface-container border border-error/60 rounded-sm p-8 flex flex-col gap-5">
+            <div className="flex items-start gap-3">
+              <ShieldAlert className="w-8 h-8 text-error shrink-0" />
+              <div>
+                <span className="text-[11px] font-semibold tracking-[1.2px] text-error uppercase">
+                  Access Denied · DB Role Gate
+                </span>
+                <h1 className="font-display text-3xl uppercase text-on-surface mt-1">
+                  Admin Role Required
+                </h1>
+              </div>
+            </div>
+
+            <div className="p-4 bg-surface border border-outline rounded-sm text-xs flex flex-col gap-1.5">
+              <p className="text-on-surface-variant">
+                Signed-in Email: <strong className="text-on-surface">{user.email}</strong>
+              </p>
+              <p className="text-on-surface-variant">
+                Database Role:{' '}
+                <strong className="text-primary uppercase">{resolvedRole}</strong> · Status:{' '}
+                <strong className="text-error uppercase">{resolvedStatus}</strong>
+              </p>
+            </div>
+
+            <p className="text-xs leading-relaxed text-on-surface-variant">
+              Only accounts with an active <strong className="text-on-surface">super_admin</strong>{' '}
+              or <strong className="text-on-surface">admin</strong> role in Firestore can access
+              this dashboard. Please ask your Super Admin to assign your role under{' '}
+              <strong className="text-on-surface">Users &amp; Admins</strong>.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={onExitAdmin}
+                className="flex-1 px-4 py-3 border border-outline bg-surface text-on-surface rounded-sm text-xs font-semibold uppercase tracking-[1px] cursor-pointer hover:border-primary"
+              >
+                Back to Public Site
+              </button>
+              <button
+                type="button"
+                onClick={() => void signOut(auth)}
+                className="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-4 py-3 rounded-sm text-xs font-semibold uppercase tracking-[1px] cursor-pointer hover:bg-secondary"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </div>
         </main>
       </div>
@@ -712,12 +963,16 @@ export function AdminPortal({
     return matchFilter && matchSearch;
   });
 
+  const visibleAdminGroups = ADMIN_GROUPS.filter(
+    (grp) => !grp.superAdminOnly || isSuperAdmin
+  );
+
   return (
     <div className="min-h-screen bg-surface text-on-surface flex flex-col lg:flex-row">
       {/* Structured Sidebar */}
       <aside className="w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-outline bg-surface-container flex flex-col justify-between">
         <div className="p-6 flex flex-col gap-6">
-          <div className="flex flex-col gap-1 border-b border-outline pb-4">
+          <div className="flex flex-col gap-1.5 border-b border-outline pb-4">
             <span className="font-body text-[11px] font-semibold tracking-[1.2px] text-primary uppercase">
               Studio Admin CMS
             </span>
@@ -725,10 +980,26 @@ export function AdminPortal({
               {settings.wordmark || profile.displayName}
             </span>
             <span className="font-body text-xs text-on-surface-variant truncate">{user.email}</span>
+            <div className="pt-1">
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-[10px] font-semibold tracking-[1px] uppercase border ${
+                  isSuperAdmin
+                    ? 'bg-primary text-on-primary border-primary'
+                    : 'bg-surface text-primary border-primary/50'
+                }`}
+              >
+                {isSuperAdmin ? (
+                  <ShieldCheck className="w-3 h-3" />
+                ) : (
+                  <Shield className="w-3 h-3" />
+                )}
+                <span>{isSuperAdmin ? 'super_admin' : 'admin'}</span>
+              </span>
+            </div>
           </div>
 
           <nav aria-label="Admin Navigation" className="flex lg:flex-col gap-4 overflow-x-auto">
-            {ADMIN_GROUPS.map((grp) => (
+            {visibleAdminGroups.map((grp) => (
               <div key={grp.group} className="flex lg:flex-col gap-1 shrink-0">
                 <span className="hidden lg:block px-3 text-[10px] font-semibold tracking-[1.2px] text-on-surface-variant/70 uppercase mb-1">
                   {grp.group}
@@ -752,6 +1023,11 @@ export function AdminPortal({
                       {tab.id === 'messages' && unreadInquiries > 0 && (
                         <span className="ml-auto tabular-nums text-[11px] opacity-90">
                           ({unreadInquiries})
+                        </span>
+                      )}
+                      {tab.id === 'users' && usersList.length > 0 && (
+                        <span className="ml-auto tabular-nums text-[11px] opacity-90">
+                          ({usersList.length})
                         </span>
                       )}
                     </button>
@@ -813,15 +1089,37 @@ export function AdminPortal({
                 </h1>
               </div>
 
-              <button
-                type="button"
-                onClick={handlePushAllCollections}
-                disabled={syncingAll}
-                className="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-sm font-body text-xs font-semibold tracking-[1.2px] uppercase cursor-pointer hover:bg-secondary disabled:opacity-60"
-              >
-                <CloudUpload className="w-4 h-4" />
-                <span>{syncingAll ? 'Syncing DB...' : 'Push All Collections to DB'}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => switchTab('pages', '/admin/pages')}
+                  className="inline-flex items-center gap-2 border border-primary bg-surface-container text-primary px-4 py-3 rounded-sm font-body text-xs font-semibold tracking-[1px] uppercase cursor-pointer hover:bg-primary hover:text-on-primary transition-colors"
+                >
+                  <LayoutTemplate className="w-4 h-4" />
+                  <span>Edit Every Page (Hero → Privacy)</span>
+                </button>
+
+                {isSuperAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => switchTab('users', '/admin/users')}
+                    className="inline-flex items-center gap-2 border border-outline bg-surface-container text-on-surface px-4 py-3 rounded-sm font-body text-xs font-semibold tracking-[1px] uppercase cursor-pointer hover:border-primary hover:text-primary transition-colors"
+                  >
+                    <Users className="w-4 h-4" />
+                    <span>Manage Users &amp; Admins</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handlePushAllCollections}
+                  disabled={syncingAll}
+                  className="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-3 rounded-sm font-body text-xs font-semibold tracking-[1.2px] uppercase cursor-pointer hover:bg-secondary disabled:opacity-60"
+                >
+                  <CloudUpload className="w-4 h-4" />
+                  <span>{syncingAll ? 'Syncing DB...' : 'Push All Collections to DB'}</span>
+                </button>
+              </div>
             </div>
 
             <dl className="grid grid-cols-2 lg:grid-cols-5 gap-4">
@@ -945,6 +1243,25 @@ export function AdminPortal({
               </div>
             </div>
           </div>
+        )}
+
+        {/* 1B. PAGE STUDIO (ALL WEBSITE PAGES) */}
+        {activePage === 'pages' && (
+          <PageEditorPanel
+            user={user}
+            profile={profile}
+            settings={settings}
+            mediaAssets={mediaAssets}
+            onExitAdmin={onExitAdmin}
+            onStatus={(m) => {
+              setErrorMsg('');
+              setStatusMsg(m);
+            }}
+            onError={(m) => {
+              setStatusMsg('');
+              setErrorMsg(m);
+            }}
+          />
         )}
 
         {/* 2. PROJECTS MANAGEMENT */}
@@ -1726,6 +2043,36 @@ export function AdminPortal({
 
         {/* 10. ACTIVITY LOG */}
         {activePage === 'activity' && <ActivityLogPanel logs={activityLogs} />}
+
+        {/* 11. SUPER ADMIN: USERS & ADMINS MANAGEMENT (/admin/users) */}
+        {activePage === 'users' &&
+          (isSuperAdmin ? (
+            <UsersRolesPanel
+              currentUser={user}
+              usersList={usersList}
+              onStatus={(m) => {
+                setErrorMsg('');
+                setStatusMsg(m);
+              }}
+              onError={(m) => {
+                setStatusMsg('');
+                setErrorMsg(m);
+              }}
+            />
+          ) : (
+            <div className="p-8 bg-surface-container border border-error/60 rounded-sm flex items-start gap-3">
+              <ShieldAlert className="w-6 h-6 text-error shrink-0" />
+              <div>
+                <h2 className="font-display text-2xl uppercase text-on-surface">
+                  Super Admin Access Required
+                </h2>
+                <p className="text-xs text-on-surface-variant mt-1">
+                  Only accounts with the <strong className="text-primary">super_admin</strong> role
+                  can add, edit, or delete users and admins.
+                </p>
+              </div>
+            </div>
+          ))}
       </main>
     </div>
   );

@@ -1,8 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import {
+  DEFAULT_PAGE_CONTENT,
   DesignerProfile,
   EducationItem,
   ExperienceItem,
+  PageContentConfig,
   ServiceItem,
   SkillItem,
 } from '../data/portfolioData';
@@ -15,6 +17,7 @@ interface AboutPageProps {
   experience: ExperienceItem[];
   education: EducationItem[];
   skills: SkillItem[];
+  pageContent?: PageContentConfig;
 }
 
 export function AboutPage({
@@ -23,6 +26,7 @@ export function AboutPage({
   experience,
   education,
   skills,
+  pageContent = DEFAULT_PAGE_CONTENT,
 }: AboutPageProps) {
   const publishedServices = services.filter((s) => s.status === 'published');
 
@@ -33,10 +37,10 @@ export function AboutPage({
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col gap-12">
           <div className="flex flex-col gap-2 border-b border-outline pb-6">
             <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-              Designer Profile · {profile.contact.location}
+              {pageContent.aboutPageEyebrow} · {profile.contact.location}
             </span>
             <h1 className="font-display text-5xl md:text-[84px] md:leading-[84px] tracking-[1px] text-on-surface uppercase">
-              A Little About Me
+              {pageContent.aboutPageHeading}
             </h1>
           </div>
 
@@ -119,10 +123,10 @@ export function AboutPage({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-outline pb-4">
               <div>
                 <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                  Capabilities
+                  {pageContent.aboutPageCapabilitiesEyebrow}
                 </span>
                 <h2 className="font-display text-4xl md:text-5xl text-on-surface uppercase mt-1">
-                  What I Do
+                  {pageContent.aboutPageCapabilitiesHeading}
                 </h2>
               </div>
               <a
@@ -174,10 +178,10 @@ export function AboutPage({
             <div className="lg:col-span-6 flex flex-col gap-6">
               <div className="border-b border-outline pb-3">
                 <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                  Career Milestones
+                  {pageContent.aboutPageExperienceEyebrow}
                 </span>
                 <h2 className="font-display text-4xl text-on-surface uppercase mt-1">
-                  Experience
+                  {pageContent.aboutPageExperienceHeading}
                 </h2>
               </div>
               <div className="flex flex-col">
@@ -213,10 +217,10 @@ export function AboutPage({
             <div className="lg:col-span-6 flex flex-col gap-6">
               <div className="border-b border-outline pb-3">
                 <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                  Academic &amp; Certifications
+                  {pageContent.aboutPageEducationEyebrow}
                 </span>
                 <h2 className="font-display text-4xl text-on-surface uppercase mt-1">
-                  Education
+                  {pageContent.aboutPageEducationHeading}
                 </h2>
               </div>
               <div className="flex flex-col">
@@ -251,10 +255,10 @@ export function AboutPage({
           <div className="lg:col-span-7 flex flex-col gap-6">
             <div className="border-b border-outline pb-3">
               <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-                Tools &amp; Craft
+                {pageContent.aboutPageSkillsEyebrow}
               </span>
               <h2 className="font-display text-4xl text-on-surface uppercase mt-1">
-                Skills &amp; Software
+                {pageContent.aboutPageSkillsHeading}
               </h2>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -280,7 +284,7 @@ export function AboutPage({
                 {profile.philosophy}
               </p>
               <footer className="mt-4 text-xs font-medium tracking-[1px] text-primary uppercase">
-                — Creative Philosophy · {profile.name}
+                — {pageContent.philosophyLabel} · {profile.name}
               </footer>
             </blockquote>
           </div>

@@ -220,13 +220,23 @@ export default function App() {
         for (const docSnap of snapshot.docs) {
           const data = docSnap.data();
           if (docSnap.id === 'about' && data.profile) {
-            const p = data.profile as Partial<DesignerProfile> & { portraitUrl?: string };
+            const p = data.profile as Partial<DesignerProfile> & {
+              portraitUrl?: string;
+              laptopMockupUrl?: string;
+            };
             setLiveProfile((prev) => ({
               ...prev,
               ...p,
               name: p.name || prev.name,
               displayName: (p.displayName || p.name || prev.displayName).toUpperCase(),
-              portraitImage: p.portraitUrl || prev.portraitImage,
+              portraitImage: p.portraitUrl || p.portraitImage || prev.portraitImage,
+              portraitAlt: p.portraitAlt || prev.portraitAlt,
+              laptopMockupImage: p.laptopMockupUrl || p.laptopMockupImage || prev.laptopMockupImage,
+              laptopMockupAlt: p.laptopMockupAlt || prev.laptopMockupAlt,
+              heroBackgroundGallery:
+                Array.isArray(p.heroBackgroundGallery) && p.heroBackgroundGallery.length > 0
+                  ? p.heroBackgroundGallery
+                  : prev.heroBackgroundGallery,
               contact: { ...prev.contact, ...(p.contact ?? {}) },
               stats: Array.isArray(p.stats) && p.stats.length > 0 ? p.stats : prev.stats,
             }));
@@ -239,16 +249,25 @@ export default function App() {
           } else if (docSnap.id === 'process' && Array.isArray(data.items)) {
             setLiveProcess(data.items as ProcessStage[]);
           } else if (docSnap.id === 'settings' && data.settings) {
+            const incoming = data.settings as Partial<SiteSettings>;
             setLiveSettings((prev) => ({
               ...prev,
-              ...(data.settings as Partial<SiteSettings>),
+              ...incoming,
               navVisibility: {
                 ...prev.navVisibility,
-                ...((data.settings as Partial<SiteSettings>).navVisibility ?? {}),
+                ...(incoming.navVisibility ?? {}),
               },
               socialLinks: {
                 ...prev.socialLinks,
-                ...((data.settings as Partial<SiteSettings>).socialLinks ?? {}),
+                ...(incoming.socialLinks ?? {}),
+              },
+              pageContent: {
+                ...prev.pageContent,
+                ...(incoming.pageContent ?? {}),
+                navLabels: {
+                  ...prev.pageContent.navLabels,
+                  ...(incoming.pageContent?.navLabels ?? {}),
+                },
               },
             }));
           }
@@ -377,8 +396,8 @@ export default function App() {
   if (normalizedPath === '/') {
     mainContent = (
       <>
-        <HeroSection profile={liveProfile} />
-        <AboutSection profile={liveProfile} />
+        <HeroSection profile={liveProfile} pageContent={liveSettings.pageContent} />
+        <AboutSection profile={liveProfile} pageContent={liveSettings.pageContent} />
         <ProjectsSection
           projects={mergedProjects}
           categories={liveCategories}
@@ -389,17 +408,32 @@ export default function App() {
           }}
           showAllProjects={showAllProjects}
           onToggleShowAll={() => setShowAllProjects((p) => !p)}
+          pageContent={liveSettings.pageContent}
         />
-        {liveSettings.showServicesOnHome && <ServicesPreviewSection services={liveServices} />}
+        {liveSettings.showServicesOnHome && (
+          <ServicesPreviewSection
+            services={liveServices}
+            pageContent={liveSettings.pageContent}
+          />
+        )}
         <CredentialsSection
           education={liveEducation}
           skills={liveSkills}
+          pageContent={liveSettings.pageContent}
           onFilterProjectsBySkill={handleFilterProjectsBySkill}
         />
         {liveSettings.showProcessOnHome && (
-          <ProcessSection philosophy={liveProfile.philosophy} stages={liveProcess} />
+          <ProcessSection
+            philosophy={liveProfile.philosophy}
+            stages={liveProcess}
+            pageContent={liveSettings.pageContent}
+          />
         )}
-        <ContactSection profile={liveProfile} onOpenInquiry={() => handleOpenInquiry()} />
+        <ContactSection
+          profile={liveProfile}
+          pageContent={liveSettings.pageContent}
+          onOpenInquiry={() => handleOpenInquiry()}
+        />
       </>
     );
   } else if (normalizedPath === '/about') {
@@ -410,6 +444,7 @@ export default function App() {
         experience={liveExperience}
         education={liveEducation}
         skills={liveSkills}
+        pageContent={liveSettings.pageContent}
       />
     );
   } else if (normalizedPath === '/projects') {
@@ -422,6 +457,7 @@ export default function App() {
         showAllProjects
         onToggleShowAll={() => {}}
         isArchivePage
+        pageContent={liveSettings.pageContent}
       />
     );
   } else if (projectDetailSlug) {
@@ -429,7 +465,9 @@ export default function App() {
       <ProjectDetailPage project={matchedDetailProject} projects={mergedProjects} />
     );
   } else if (normalizedPath === '/services') {
-    mainContent = <ServicesPage services={liveServices} />;
+    mainContent = (
+      <ServicesPage services={liveServices} pageContent={liveSettings.pageContent} />
+    );
   } else if (normalizedPath === '/contact') {
     mainContent = (
       <ContactPage
@@ -440,9 +478,11 @@ export default function App() {
       />
     );
   } else if (normalizedPath === '/privacy') {
-    mainContent = <PrivacyPolicyPage profile={liveProfile} />;
+    mainContent = (
+      <PrivacyPolicyPage profile={liveProfile} pageContent={liveSettings.pageContent} />
+    );
   } else {
-    mainContent = <NotFoundPage />;
+    mainContent = <NotFoundPage pageContent={liveSettings.pageContent} />;
   }
 
   return (

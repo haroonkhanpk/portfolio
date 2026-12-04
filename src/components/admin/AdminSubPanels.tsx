@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { User } from 'firebase/auth';
 import { deleteDoc, doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { Check, Copy, Edit3, Film, Image as ImageIcon, Plus, Search, Trash2 } from 'lucide-react';
@@ -932,6 +932,10 @@ export function WebsiteSettingsPanel({
 }) {
   const [form, setForm] = useState<SiteSettings>(settings);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setForm(settings);
+  }, [settings]);
 
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();

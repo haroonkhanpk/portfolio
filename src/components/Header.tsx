@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X, Zap } from 'lucide-react';
 import {
+  DEFAULT_PAGE_CONTENT,
   DEFAULT_SITE_SETTINGS,
   DESIGNER_PROFILE,
   DesignerProfile,
@@ -22,13 +23,22 @@ export function Header({
   onOpenInquiry,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const labels = settings.pageContent?.navLabels ?? DEFAULT_PAGE_CONTENT.navLabels;
 
   const navItems = [
-    { path: '/', label: 'Home', visible: true },
-    { path: '/about', label: 'About', visible: settings.navVisibility.about },
-    { path: '/projects', label: 'Projects', visible: settings.navVisibility.projects },
-    { path: '/services', label: 'Services', visible: settings.navVisibility.services },
-    { path: '/contact', label: 'Contact', visible: settings.navVisibility.contact },
+    { path: '/', label: labels.home || 'Home', visible: true },
+    { path: '/about', label: labels.about || 'About', visible: settings.navVisibility.about },
+    {
+      path: '/projects',
+      label: labels.projects || 'Projects',
+      visible: settings.navVisibility.projects,
+    },
+    {
+      path: '/services',
+      label: labels.services || 'Services',
+      visible: settings.navVisibility.services,
+    },
+    { path: '/contact', label: labels.contact || 'Contact', visible: settings.navVisibility.contact },
   ].filter((item) => item.visible);
 
   const isActive = (path: string) => {

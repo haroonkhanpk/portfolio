@@ -1,7 +1,12 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { ArrowRight, Check, CheckCircle2, Copy } from 'lucide-react';
-import { DesignerProfile, ServiceItem, SiteSettings } from '../data/portfolioData';
+import {
+  DEFAULT_PAGE_CONTENT,
+  DesignerProfile,
+  ServiceItem,
+  SiteSettings,
+} from '../data/portfolioData';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { navigate } from '../lib/router';
 
@@ -112,14 +117,14 @@ export function ContactPage({ profile, services, settings, search }: ContactPage
         <div className="lg:col-span-5 flex flex-col gap-8">
           <div className="flex flex-col gap-3">
             <span className="font-body text-xs font-medium tracking-[1px] text-primary uppercase">
-              Start a Conversation
+              {settings.pageContent?.contactPageEyebrow || DEFAULT_PAGE_CONTENT.contactPageEyebrow}
             </span>
             <h1 className="font-display text-5xl md:text-[72px] md:leading-[74px] text-on-surface uppercase">
-              Have a Project in Mind?
+              {settings.pageContent?.contactPageHeading || DEFAULT_PAGE_CONTENT.contactPageHeading}
             </h1>
             <p className="font-body text-base leading-relaxed text-on-surface-variant">
-              Share your creative brief, launch timeline, and goals. Every inquiry goes directly
-              into my Studio Inbox for personal review.
+              {settings.pageContent?.contactPageDescription ||
+                DEFAULT_PAGE_CONTENT.contactPageDescription}
             </p>
           </div>
 
